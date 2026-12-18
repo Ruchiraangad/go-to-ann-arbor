@@ -162,3 +162,87 @@ Production catalog-query output covered all 38 cafe and 23 bar source groups: 31
 | bar | 19 | Gandy Dancer Jazz | no_owned_frontage |
 
 Required full/streaming visual entrance/spawn, local interaction, money/input enforcement, suspension/storage faults, actual hot edits, shader arithmetic and highest-D/barrier walking checks remain outstanding. The implementation is not release-qualified.
+
+## Streaming browser observations — 2026-12-18
+
+Same Chromium/Playwright/WSL2/SwiftShader setup, 640×480 viewport, `?tier=phone` (500 m streamed ground, spread loading, no shadows). A temporary HTTP response hook exposed existing main/controller/manager references for inspection; it did not change gameplay logic. External network requests were blocked so weather/data used existing fallbacks. The successful UI actions below were real Playwright mouse/keyboard input; the Midday change called main's actual requestTimePreset through the test reference.
+
+| Check | Expected | Observed | Result |
+|---|---|---|---|
+| Cold initialization | Actual rendered game and $1,000 wallet | First frame, loading overlay hidden, wallet $1000.00; mode car | pass |
+| Quests opener | Dialog owns input and focus | Actual click opened panel; owner quest; focus quest-close | pass |
+| F over panel | No world interaction | Keyboard F preserved car mode and null attempt | pass |
+| Midday availability | Coffee enabled; Bar disabled | Coffee enabled, Bar disabled with night-hours reason | pass |
+| Start | Immediate preparation/Abandon, no charge | Actual Coffee Start button: preparing_location, State Street status, visible free Abandon | pass |
+| Ground readiness | Required layers attached or valid-empty | At start: 11 placed required layers and 1 valid-empty; ready true | pass for this request |
+| Bounded spawn | Grounded clear west sidewalk within 40 m, northbound | x=616.5, y=39.473697916666666, z=106; heading=-3.122797874467245 rad; person, grounded true; exterior sidewalk visible | pass on this tier |
+| Activation/unlock | Targets after readiness, full captured duration | preparing → activation → playing; D=240 s; elapsed deadline=263007.5 ms (unlock 23007.5 ms after Start); balance 100000 cents | pass |
+| Guidance | Coarse cells and timer, no distant exact pins | Inspected screenshot showed grounded sidewalk player, Coffee Run 3:59, 0/3, A/B/C coarse cells, Abandon — $5 | pass for observed view |
+
+The observed spawn is 18.5 m horizontally from (598,106). The screenshot was inspected from /tmp/coffee-streaming.png. Scene query evidence is also in the Start validation path; this is not a claim that every local-obstacle failure case passed. This run selected Sharetea, Sweetwaters (canonical source 295), and Amer's Delicatessen; no drink was purchased before the temporary browser host's 15-minute lifetime ended. Guard/purchase follow-up could not connect after that host exit, so those checks remain outstanding.
+
+Production-query inventory on this tier (not an all-door visual audit):
+
+| Category / normalized venue | Sources | Status / exclusion | Representative sign / biz | Door x,y,z | Standing x,y,z |
+|---|---|---|---|---|---|
+| cafe / the jefferson market | 169 | ready | 169 / 111 | -570.300, 27.812, 419.500 | -570.300, 27.337, 418.900 |
+| cafe / the drip house | 316 | ready | 316 / 63 | -172.500, 44.809, 1670.300 | -171.900, 44.014, 1670.300 |
+| cafe / recess work & play cafe | 486 | ready | 486 / 238 | -129.278, 25.902, -48.200 | -128.678, 25.703, -48.180 |
+| cafe / sweetwaters | 182 | ready | 182 / 117 | -106.700, 26.792, -86.478 | -106.684, 26.162, -87.078 |
+| cafe / café zola | 227 | ready | 227 / 215 | -75.299, 26.834, -105.537 | -75.327, 26.730, -104.938 |
+| cafe / hyperion coffee co | 409 | ready | 409 / 48 | -68.702, 27.690, 15.561 | -68.656, 27.454, 14.963 |
+| cafe / crazy wisdom tearoom | 258 | ready | 258 / 210 | -25.297, 27.843, -140.549 | -24.697, 27.552, -140.522 |
+| cafe / curious coffee | 32 | ready | 32 / 125 | -16.970, 25.550, -365.299 | -16.370, 25.453, -365.277 |
+| cafe / moka and co | 211 | ready | 211 / 169 | -10.525, 29.827, 112.800 | -11.125, 28.901, 112.781 |
+| cafe / roosroast coffee | 204 | ready | 204 / 243 | 53.535, 29.683, 0.954 | 53.500, 29.496, 1.553 |
+| cafe / turkish village cafe | 197 | ready | 197 / 66 | 66.633, 29.993, 21.697 | 66.656, 29.687, 21.098 |
+| cafe / cupsnchai | 453 | ready | 453 / 49 | 76.030, 29.704, -19.299 | 76.629, 29.615, -19.277 |
+| cafe / curious coffee | 467 | ready | 467 / 152 | 80.830, 28.752, -148.399 | 81.429, 28.610, -148.377 |
+| cafe / teahaus | 274, 275 | ready | 274 / 5 | 107.026, 27.468, -306.300 | 106.426, 26.967, -306.319 |
+| cafe / afternoon delight | 89 | ready | 89 / 132 | 175.647, 31.812, -0.034 | 176.247, 31.728, -0.019 |
+| cafe / jabal coffee house | 705 | ready | 705 / 146 | 351.299, 33.831, -216.534 | 351.899, 33.660, -216.509 |
+| cafe / stray hen cafe | 201 | ready | 201 / 203 | 379.799, 37.015, -90.462 | 379.771, 35.787, -89.863 |
+| cafe / lab cafe | 333 | ready | 333 / 206 | 478.451, 38.025, 17.584 | 478.420, 37.828, 18.183 |
+| cafe / unitea | 83 | ready | 83 / 52 | 507.533, 38.765, 211.683 | 507.521, 38.410, 211.083 |
+| cafe / jasmine | 384 | no_owned_frontage | — | — | — |
+| cafe / tea ninja | 299 | ready | 299 / 171 | 521.299, 38.709, 19.673 | 521.277, 38.358, 20.273 |
+| cafe / sweetwaters | 295 | ready | 295 / 34 | 548.486, 39.474, 41.042 | 548.509, 38.767, 40.442 |
+| cafe / ding tea | 261 | ready | 261 / 250 | 558.200, 39.278, 191.000 | 558.200, 39.043, 191.600 |
+| cafe / sweetwaters coffee & tea | 424 | no_owned_frontage | — | — | — |
+| cafe / starbucks | 34 | ready | 34 / 68 | 614.276, 39.403, 16.175 | 614.876, 39.213, 16.155 |
+| cafe / sharetea | 73 | ready | 73 / 86 | 615.500, 39.656, 77.050 | 616.100, 39.566, 77.050 |
+| cafe / amer's delicatessen | 70 | ready | 70 / 46 | 615.510, 39.656, 83.800 | 616.110, 39.566, 83.792 |
+| cafe / chicago reds | 71 | ready | 71 / 143 | 615.610, 39.656, 91.600 | 616.210, 39.534, 91.592 |
+| cafe / umma cafe | 484 | no_owned_frontage | — | — | — |
+| cafe / bert's cafe | 96 | no_owned_frontage | — | — | — |
+| cafe / misfit society coffee club | 490 | ready | 490 / 124 | 1052.647, 38.477, 570.534 | 1052.047, 37.261, 570.548 |
+| cafe / m-36 coffee roasters | 99 | ready | 99 / 98 | 1055.034, 38.956, 507.352 | 1055.047, 38.431, 507.951 |
+| cafe / argus farm stop - packard cafe | 723 | ready | 723 / 135 | 1076.512, 27.814, 1534.115 | 1076.973, 27.708, 1533.730 |
+| cafe / quickly | 194 | ready | 194 / 26 | 1225.925, 40.450, 524.862 | 1225.915, 40.333, 524.262 |
+| cafe / vertex coffee roasters | 220 | ready | 220 / 38 | 1367.700, 40.487, 501.518 | 1367.714, 39.569, 502.118 |
+| cafe / hillel cafe | 230 | no_owned_frontage | — | — | — |
+| cafe / the common cup | 525 | no_owned_frontage | — | — | — |
+| cafe / grand grounds | 443 | no_owned_frontage | — | — | — |
+| bar / the last word | 341 | no_clear_exterior_point | — | — | — |
+| bar / uplift | 503 | ready | 503 / 130 | -230.353, 19.315, -52.034 | -229.753, 19.006, -52.019 |
+| bar / the blind pig / 8 ball saloon | 403 | ready | 403 / 219 | -230.147, 19.315, -60.466 | -229.547, 19.179, -60.452 |
+| bar / live | 429 | ready | 429 / 231 | -224.789, 21.197, -176.451 | -224.190, 20.973, -176.421 |
+| bar / old town tavern | 143 | no_clear_exterior_point | — | — | — |
+| bar / old german | 42 | ready | 42 / 91 | -106.030, 26.834, -132.701 | -106.630, 25.960, -132.723 |
+| bar / the grotto - watering hole | 294 | ready | 294 / 188 | -107.701, 26.490, 17.547 | -107.666, 25.939, 16.948 |
+| bar / alley bar | 183 | no_owned_frontage | — | — | — |
+| bar / conor o'neill's | 55 | ready | 55 / 97 | -34.216, 28.715, 87.451 | -33.617, 28.406, 87.476 |
+| bar / jolly pumpkin | 45 | ready | 45 / 131 | -7.730, 29.381, 51.299 | -8.330, 28.745, 51.277 |
+| bar / bløm mead + cider | 466 | ready | 466 / 55 | 81.130, 28.752, -156.499 | 81.729, 28.550, -156.477 |
+| bar / mash | 319 | ready | 319 / 103 | 129.633, 30.254, -96.801 | 129.608, 29.990, -96.201 |
+| bar / north star lounge | 471 | ready | 471 / 38 | 191.500, 26.829, -409.200 | 192.100, 26.636, -409.200 |
+| bar / casey's tavern | 0 | ready | 0 / 33 | 332.045, 10.000, -913.134 | 332.319, 8.757, -913.668 |
+| bar / scorekeepers | 82 | ready | 82 / 206 | 514.500, 38.805, 81.950 | 515.100, 38.711, 81.950 |
+| bar / gandy dancer jazz | 19 | no_owned_frontage | — | — | — |
+| bar / hopcat | 252 | ready | 252 / 130 | 534.425, 39.474, 79.633 | 533.825, 38.837, 79.640 |
+| bar / ashley's ann arbor | 12 | ready | 12 / 193 | 616.500, 39.849, 170.800 | 617.100, 39.741, 170.800 |
+| bar / good time charley's | 7 | ready | 7 / 210 | 1118.566, 39.008, 527.066 | 1118.990, 38.893, 526.641 |
+| bar / the garage bar | 425 | ready | 425 / 94 | 1127.690, 38.109, 620.700 | 1128.290, 37.600, 620.693 |
+| bar / rick's american cafe | 191 | ready | 191 / 237 | 1148.000, 39.478, 573.800 | 1147.400, 38.689, 573.800 |
+| bar / the brown jug | 192 | ready | 192 / 83 | 1166.701, 39.644, 525.544 | 1166.668, 39.550, 524.945 |
+| bar / champs lounge | 193 | ready | 193 / 180 | 1224.325, 40.450, 524.888 | 1224.315, 40.327, 524.288 |

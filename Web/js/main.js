@@ -4248,7 +4248,7 @@ async function initApp() {
       let hour;try{hour=questClock.probe().hour;}catch{return {ok:false,reason:'clock_unavailable'};}
       return purchaseEligible(target,player,local,hour,rules);
     },
-    cleanup(){for(const key of questHeldKeys)questSuppressedKeys.add(key);gamepadControls.reset();touchControls.reset();setInputOwner(mapSystem.isFullMapOpen?'map':'world');controllerManager.resetInput();touchControls.setQuestSuppressed?.(false);savePlayerState();},
+    cleanup(){for(const key of questHeldKeys)questSuppressedKeys.add(key);gamepadControls.reset();touchControls.reset();setInputOwner(inputOwner==='quest'?'quest':mapSystem.isFullMapOpen?'map':'world');controllerManager.resetInput();touchControls.setQuestSuppressed?.(!worldInputOwned());savePlayerState();},
     savePosition:savePlayerState
   };
   function questPurchaseTarget() {
