@@ -429,3 +429,25 @@ Source diagnosis of the distant-readiness failure: questGroundAndHouses prepared
 ## Corrected distant full-tier Start — 2026-12-18
 
 Same accelerated full-tier host; code fd1767f. Retested the exact distant moving-airborne setup: helicopter at (3000,150,3000), verticalSpeed20, Midday, wallet100000. Expected: readiness survives house waits, safe on-foot unlock with full D and no spending/time change. Observed: phase playing, spawn (616.5,39.558437500000004,106), heading -3.122797874467245; person grounded, fresh floor equals feet, no jump/fall/ragdoll/bus/sitting/swing/riding state, validatePlacement=true, remaining570 and duration570. Balance100000. Inspected screenshot: exterior sidewalk, timer9:30,0/3, paid Abandon, $1000 wallet. **Pass**; this supersedes the earlier distant-Start failure for the corrected code. Subsequent phone/fault/foot batch remains in progress.
+
+## Corrected input/fault batch and production local geometry — 2026-12-18
+
+Same accelerated phone-tier browser; code fd1767f. Fixture endpoints now place before local presentation preparation, matching the previous all-door sweep. Distant full-tier success above was followed by deliberate Abandon (100000→99500), then a new Coffee run.
+
+| Setup/input | Expected | Observed | Result |
+|---|---|---|---|
+| Actual F at controlled Jefferson Market endpoint, player-save key throws | Commit500 once despite position failure | 99500→99000, one purchase, raw agreement, separate position error | pass |
+| Actual virtual standard controller X at controlled Sweetwaters (-105,-87), player save restored | Commit500 once, clear separate error | 99000→98500, two purchases, raw agreement, error null | pass |
+| Controlled Recess endpoint validated; production dual clock forward offset leaves300.8 ms; F; succeeded quest-key setItem busy-waits900 ms | Admission before deadline counts exactly once after write returns, no compensation write | Terminal success103000, three objectives, raw agreement; one quest write, returned835.8 ms beyond elapsed deadline | pass; production input/storage with latency/clock fixtures |
+| Delete acknowledged key + storage event + Retry, then restore exact raw and actual Enter Retry | Refuse refill, preserve successful history, clear fault only after reconciliation/write | unexpected_absence,103000,raw null; restored raw+Enter gives fault null, terminal success103000, owner quest | pass |
+| Malformed raw + semantic Retry; restore exact raw; getItem throw on Start; restore read and touch Retry | Block invalid/unreadable wallet without replay | malformed_json preserves103000/raw {broken; Start storage_read; touch Retry clears fault, success/world/103000 | pass |
+| Initial Sharetea2.2 m exterior fixture occupied | Refuse occupied endpoint | Entrance temporarily blocked baseline; no admission-pass claim from this fixture | expected refusal; wall fixture baseline unsuitable |
+| Search existing catalog for a currently clear2.2 m exterior endpoint; actual Afternoon Delight sign89 chosen at (177.8465061921176,31.749592286227138,0.020071402581464913); prepare real ground/houses | Establish current unobstructed baseline | validatePurchase ok | pass |
+| Replace actual controller collider array with added thin OBB halfway to standing point | Clear endpoints but obstructed reach refuses | playerSpaceClear=true and standingSpaceClear=true; validatePurchase Entrance temporarily blocked | pass; injected physical collider record |
+| Replace array with endpoint body, then restore original array | Fresh records govern immediately | Added endpoint blocks; restored array immediately passes; no cache invalidation used | pass |
+| Raise actual player's feet0.4 m, grounded flag unchanged | Refuse wrong exterior level | wrong_floor | pass |
+| Add actual roof collider and place feet+8 m; remove candidate while querying same coordinates | Current support query follows live collider set; roof cannot buy | readPersonFloor39.74959228622714 with roof,31.749592286227138 after removal; both elevated purchases out_of_range | pass |
+| Above queries inspect _personStanding reference/membership before/after | Read-only support queries | Same Set and exact same members | pass |
+| Direct profile-store fixture2000 then1499, explicit temporary test seed/restore of private test wallet | Below30 warning, below15 insolvency, no confirmation or automatic grant | At2000 available, warning, Start accepted preserving2000 then free immediate Abandon. At1499 UI explains no bailout/earning action, Start insufficient_money and balance1499 unchanged | pass; explicit store fixture, not a player earning/refill path |
+
+Walking preparation enumerated the five highest-D trios of each catalog at Midday/Midnight. The first temporary navigator used the NPC sidewalk graph, which cannot connect the selected endpoints (NPC crossing restrictions differ from player movement). No foot travel occurred in that attempt, so this is not a pacing failure or completed trio. An expanded street/sidewalk navigation harness is now attempting ordinary on-foot controls with no teleport, speed or deadline changes. Required trio qualification remains pending.
