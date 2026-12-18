@@ -451,3 +451,26 @@ Same accelerated phone-tier browser; code fd1767f. Fixture endpoints now place b
 | Direct profile-store fixture2000 then1499, explicit temporary test seed/restore of private test wallet | Below30 warning, below15 insolvency, no confirmation or automatic grant | At2000 available, warning, Start accepted preserving2000 then free immediate Abandon. At1499 UI explains no bailout/earning action, Start insufficient_money and balance1499 unchanged | pass; explicit store fixture, not a player earning/refill path |
 
 Walking preparation enumerated the five highest-D trios of each catalog at Midday/Midnight. The first temporary navigator used the NPC sidewalk graph, which cannot connect the selected endpoints (NPC crossing restrictions differ from player movement). No foot travel occurred in that attempt, so this is not a pacing failure or completed trio. An expanded street/sidewalk navigation harness is now attempting ordinary on-foot controls with no teleport, speed or deadline changes. Required trio qualification remains pending.
+
+## On-foot qualification attempt — 2026-12-18
+
+Host: same accelerated desktop phone tier, unchanged live gameplay code fd1767f, Midday, deterministic highest-D Coffee draw. Temporary navigator used the production street/sidewalk graphs and real __lampDrive controller input. No position placement/teleport, speed change, timer adjustment or purchases bypassing input after Start. Route planning, collinear-point simplification and obstacle avoidance were temporary harness work; their debugging time remained on the original deadline.
+
+Expected qualification: walk Curious Coffee (-17,-368), Drip House and Vertex in any order within D1010. Planner selected Vertex→Curious→Drip,5416 m street/sidewalk route versus4355.117 m shortest straight tour. Observed actual foot travel2533.481 m. Reached Vertex and bought via fresh controller X at elapsed366.7082 s, player (1367.4127252872909,39.35039883872,503.9814153757975), balance102500→102000. Screenshot during travel inspected: grounded on the road beside parked vehicles; a parked truck initially blocked progress and required ordinary turn/walk detour. A later obstacle stalled navigation at (336.8586765796697,34.92526095156162,-71.46725771402463), before Curious. Navigator debugging/idle time makes this unsuitable for pacing conclusions.
+
+The real quick-Abandon control ended the attempt with296 s remaining: abandoned, penalty500, committed Vertex spending retained, balance101500, restricted=false. **Qualification outstanding**: no complete walking trio; no pace/detour/door-allowance change justified by this automation limitation. All five highest-D plus three barrier-crossing trios per quest still need completed on-foot observations.
+
+Highest-D trios enumerated from the actual Midday cafe/Midnight bar phone catalogs (ties sorted by descending shortest tour; values at observed spawn X/Z):
+
+| Quest | Venues | Shortest straight tour m | D seconds | Walking result |
+|---|---|---|---|---|
+| cafe | Curious Coffee; The Drip House; Vertex Coffee Roasters | 4355.117253 | 1010 | outstanding |
+| cafe | Sweetwaters; The Drip House; Vertex Coffee Roasters | 4195.606713 | 970 | outstanding |
+| cafe | Café Zola; The Drip House; Vertex Coffee Roasters | 4192.644647 | 970 | outstanding |
+| cafe | Recess Work & Play Cafe; The Drip House; Vertex Coffee Roasters | 4162.646082 | 970 | outstanding |
+| cafe | Crazy Wisdom Tearoom; The Drip House; Vertex Coffee Roasters | 4153.140644 | 960 | outstanding |
+| bar | Casey's Tavern; Champs Lounge; Uplift | 3330.717136 | 790 | outstanding |
+| bar | Casey's Tavern; Champs Lounge; The Blind Pig / 8 Ball Saloon | 3326.487339 | 790 | outstanding |
+| bar | Casey's Tavern; Champs Lounge; LIVE | 3270.631778 | 770 | outstanding |
+| bar | Casey's Tavern; The Garage Bar; Uplift | 3270.130510 | 770 | outstanding |
+| bar | Casey's Tavern; The Blind Pig / 8 Ball Saloon; The Garage Bar | 3266.542909 | 770 | outstanding |
