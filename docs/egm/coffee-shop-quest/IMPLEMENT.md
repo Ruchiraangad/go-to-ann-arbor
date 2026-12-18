@@ -22,7 +22,7 @@ The user's explicit instruction and Goldfish's final solo disposition supersede 
 | 2 Shop/terrain/controller integration | done | this commit; push pending approval |
 | 3 Main adapters, clocks, lifecycle, input and guards | done | this commit; push pending approval |
 | 4 UI/map/controller/touch/page/styles | done | this commit; push pending approval |
-| 5 Three READMEs | planned | pending |
+| 5 Three READMEs | done | this commit; push pending approval |
 
 Build producers before consumers in the user's exact phase order. Commit and push after each phase; update this ledger in each commit. Only the design's 21 implementation files and process ledgers may change. No merge to main.
 
@@ -48,9 +48,9 @@ Build producers before consumers in the user's exact phase order. Commit and pus
 | Web/js/touch-controls.js | scoped action suppression | done |
 | Web/index.html | quest markup | done |
 | Web/css/style.css | quest HUD styles | done |
-| Web/js/README.md | module ownership | planned |
-| Web/README.md | page controls/persistence | planned |
-| README.md | developer navigation | planned |
+| Web/js/README.md | module ownership | done |
+| Web/README.md | page controls/persistence | done |
+| README.md | developer navigation | done |
 
 ## Exported API and adapter contracts
 
@@ -132,3 +132,18 @@ All pure functions import only other allow-listed pure modules. Return values cr
 - Design says main supplies active, unclaimed moving vehicles. Current scoped implementation follows the literal `v.claimed` exclusion, but this can omit junction traffic from quest clearance. Release is blocked pending resolution.
 - Proposed clarification: include active junction-claimed vehicles; exclude player-held bodies (`v.held`) that the controller's own-body snapshots already represent. User was asked asynchronously; no amendment or behavior change has been made while pending.
 - status: open
+
+## Phase 5 documentation and checks
+
+- README.md preserves running instructions/credits and adds developer links to browser/module navigation, design and ledger.
+- Web/README.md and Web/js/README.md are absent in the design branch checkout, so created concise navigation and quest ownership/control/persistence/clock/test entries as explicitly permitted by the design. Main worktree's uncommitted versions remain untouched.
+- No JavaScript changed in this phase; phase-4 changed modules already passed stdin syntax checks. `sh Assets/Tools/check-js.sh`: inspected, checked/no FAILED. `git diff --check`: pass.
+- Phase 4 commit: 5d8fd09. Browser currently reached compiled full-tier city and emitted the 61-group catalog inspection output under Chromium 161.0.8219.4 / SwiftShader; still awaiting first rendered frame. No rendered acceptance pass recorded. Push and Q1 approvals still pending.
+
+## Next work after phase commits
+
+1. Finish actual browser checks (current /tmp/coffee-browser.cjs process; server at 127.0.0.1:8765). Inspect /tmp/coffee-browser.log. Collect actual observations only into docs/audits/coffee-shop-quest.md, not inferred passes. Verify bounded spawn and all representative doors on both full and streaming tiers; unresolved release matrix remains the design's checklist.
+2. Resolve Q1 with user's answer before changing the traffic-field behavior/design contract. Record any additional out-of-scope needs as amendments, not code edits.
+3. With explicit payload/destination push approval, push phase commits in order to origin/impl/coffee-shop-quest. Do not retry rejection without new evidence/approval. Do not merge.
+4. Continue acceptance/fixes inside 21-file scope, updating this ledger in every commit. Do not mark implementation complete while release-critical acceptance remains unobserved/failed.
+5. When complete, hand off to a separate user-invoked /mean-review; do not run it here.
