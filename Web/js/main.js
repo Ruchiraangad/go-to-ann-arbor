@@ -4291,6 +4291,9 @@ async function initApp() {
   controllerManager.resetInput();touchControls.reset();gamepadControls.reset();
   window.addEventListener('keydown',e=>{
     questManager.tick();
+    // A fresh binding has not seen the initial press of a key held through an
+    // edit. Its repeats must wait for release, just like other ownership changes.
+    if(e.repeat && !questHeldKeys.has(e.code))questSuppressedKeys.add(e.code);
     if(questSuppressedKeys.has(e.code)){e.preventDefault();e.stopImmediatePropagation();return;}
     questHeldKeys.add(e.code);
   },{capture:true,signal:questListeners.signal});
