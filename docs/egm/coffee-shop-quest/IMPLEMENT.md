@@ -54,18 +54,18 @@ Build producers before consumers in the user's exact phase order. Commit and pus
 
 ## Exported API and adapter contracts
 
-Pending implementation; document signatures and plain retained state here as each module lands.
+The complete signatures, parameters, return shapes, adapters and enums are recorded in Phase 1 API, Phase 2 API, Phase 4 API and the follow-up entries below. All five implementation phases are committed and pushed; running-game acceptance remains in progress. Read the latest dated entries for current results; earlier progress entries are historical.
 
 ## Open questions and drift
 
-None identified. Rendered entrances, verified spawn coordinates, host and gameplay checks remain unobserved acceptance tasks, not design ambiguities. No audit observations have been added.
+No unresolved design questions. Q1 (traffic claimed versus held) was explicitly approved and resolved in the design clarification. The audit records actual spawn, entrance, money/input/recovery, terrain, GPU and hot-runtime observations. Remaining gameplay acceptance is tracked in the latest dated entries; it is not a design ambiguity.
 
 ## Verification
 
 - Gate: check_gate.py => CHECK-BY-HAND (historical pending copy); resolved by final solo disposition and user's explicit current instruction. No gate document changed.
 - Environment: Node v23.7.0.
 - Initial worktree: clean, base f483273; branch impl/coffee-shop-quest.
-- Running-game acceptance: outstanding; nothing observed.
+- Running-game acceptance: in progress. Detailed observations and limitations are in the latest entries and docs/audits/coffee-shop-quest.md; early phase results below are historical.
 
 ## Phase 1 API (production exports)
 
@@ -229,3 +229,18 @@ Actual Lamp runtime module-edit acceptance now runs in a separate headed Chromiu
 - Initial harness container.phase wait was corrected and rerun; no production failure inferred. Transient hot-rerun GL invalid-program warnings observed; frame reports resumed ~50 FPS, but no post-swap screenshot inspected. Nonempty purchase retention and Now hot edit still outstanding.
 - Public APIs unchanged. check-js inspected: checked/no FAILED. diff --check pass. No JS changed in this documentation-only commit; previous stdin syntax/45-subtest results apply.
 - Next acceptance work: actual on-foot highest-D/barrier trios; production wall/floor/fresh-collider cases; integration storage read/deletion/corruption/position-save and save-crossing-deadline cases; remaining UI/entry-point/time-boundary cases; full-tier spawn and separate streaming door visual pass. Native Lamp preview/physical controllers/other browser/mobile hardware remain optional unqualified environments.
+
+## API return/enumeration supplement
+
+- Manager state() returns a shallow view `{...session,profile:record,storageFault:string|null,restricted:boolean,preparing:boolean}`; never treat this view as an independent durable wallet. `prepare()→Promise<void>`, `tick()/reattach()/invalidate()→void`, `recover()→{ok,reason?}`, `retrySaving()→{ok,record?,reason?}`. `abandon()/pageHide()→false` after check/terminal cleanup; callers observe state rather than treating this as a transaction acknowledgement. `subscribe(fn(state))→()=>void`. `notice(type,details)` receives purchase/success/failure reason, details with destinationId or penaltyCents. `log(message,details)` is diagnostic.
+- Restriction actions: transport, teleport, time, activity, split, quality, reset, flyover. Definition periods day/night; categories cafe/bar. Presets now/midday/golden/twilight/midnight. Stored input-owner values: quest/map/world; preparation is a separate manager.preparing lock checked by worldInputOwned(), below panel/map ownership. Availability refusals: unknown_quest, another_attempt, profile fault strings, storage_fault, clock_unavailable, wrong_period, insufficient_money, profile_limit, activity adapter reason (another_activity/split_screen), catalog_loading/catalog_fault, too_few_venues. Start additionally stale_binding and persistence result reasons. Purchase additionally not_playing, unselected_or_completed, destination_unavailable, current catalog status, geometry reason, clock_changed/timeout. Geometry refusal reasons: on_foot_required, local_loading/local_fault (or supplied local reason), out_of_range, wrong_floor, Entrance temporarily blocked, Venue closed. These display messages do not extend the serialized durable reason enum. Runtime/durable phase/reason enums remain listed in Phase 1 above.
+
+## Distant readiness correction and fault checks — 2026-12-18
+
+- a9519fb committed/pushed. Full-tier actual Start from helicopter (3000,150,3000), verticalSpeed20 under Midday placed the bounded grounded person at (616.5,39.558437500000004,106) but failed unsafe_spawn before unlock, free. Actual screenshot inspected. Source diagnosis: house work yielded after remote ground preparation while ordinary streaming still followed the distant transport and could discard those tiles. main now repeats required ground preparation after all house work, so placement follows attached presentation in the same microtask chain without an intervening frame at the old position. This implements the existing preparation/readiness contract; no design amendment/API change. Retest running.
+- The same prepare-before-placement ordering made the new controlled geometry baseline local_loading; no wall-admission pass claimed. Harness now places fixture before preparing local presentation. Production fresh floor did reflect an added/removed roof and left standing cache unchanged.
+- Production clock/card boundary fixture passed at Detroit06/18 and late-night03 shortage. Actual Now frames advanced quest/storefront subminute hour together; fixed Midday remained12.5.
+- Keyboard F purchase with separate player-key setItem failure committed500 and reported position error; actual virtual-controller X committed the second500 after storage restored and cleared position error. Third endpoint remained local_loading and never admitted a write; crossed-deadline integration remains unqualified.
+- Same-page acknowledged deletion and malformed JSON blocked refill, preserving committed99000. Restored exact raw + actual keyboard Enter Retry reconciled successfully; injected raw-read throw blocked Start, actual Retry touch tap cleared fault without replay. Clock_changed terminal was expected after deliberately undoing the earlier forward-wall fixture; no penalty. Full details/limits in audit.
+- Walking harness cm.traffic reference corrected to explicit production trafficSystem.network; no on-foot qualification result yet.
+- main stdin syntax passes; check-js inspected: checked/no FAILED; diff --check passes. Focused three-file test command rerun after ledger cleanup passes (45 subtests). No new pure-module API/enum change.

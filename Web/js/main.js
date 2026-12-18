@@ -4197,7 +4197,12 @@ async function initApp() {
       }
     }
     await Promise.all([...questHousePending]);
-    return current();
+    if(!current())return false;
+    // House work yields while the old, potentially distant transport still owns
+    // the streaming centre. Refresh required ground after that wait so placement
+    // follows attached presentation without another frame at the old location.
+    const finalGround=await prepareGroundAt(point.x,point.z,{radius,current});
+    return current() && finalGround.ok;
   }
   function questPlacementValid(run) {
     const player=controllerManager.questPlayerState(),spawn=run.chosenSpawn;
