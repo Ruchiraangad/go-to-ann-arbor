@@ -2588,13 +2588,15 @@ async function initApp() {
   }
   function refreshSelectedTime() {
     const retained = questReattachment && questSession.run?.phase !== 'terminal' ? questSession.run?.startPreset : null;
-    applySelectedTime(retained || lightingSystem.activePresetId || 'now');
+    applySelectedTime(retained || selectedTimePreset);
   }
   function restoreTimePreset(timeId) {
     applySelectedTime(questReattachment && questSession.run?.phase !== 'terminal' ? questSession.run?.startPreset || timeId : timeId);
   }
+  let selectedTimePreset = 'now';
   const questWorldCache = {};
   function applySelectedTime(timeId, seconds = 0) {
+    selectedTimePreset=timeId;
     lightingSystem.applyPreset(timeId, timeId === 'now', seconds);
     setStreetLife(timeId, lightingSystem.weather); // the hour, date and weather the people go by (street-life.js)
     setShopHour(worldHour(timeId, Date.now(), townTime, questWorldCache)); // which kinds of business are open (shop-types.js)
