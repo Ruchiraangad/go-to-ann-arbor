@@ -6,6 +6,22 @@ export const SESSION_PHASES = Object.freeze(['preparing_location', 'targets_chos
 export const FAILURE_ORDER = Object.freeze(['clock_changed', 'preparation_timeout', 'timeout', 'left', 'abandoned', 'destination_unavailable', 'unsafe_spawn', 'preparation_failed']);
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const freeze = (v) => { if (v && typeof v === 'object') { Object.values(v).forEach(freeze); Object.freeze(v); } return v; };
+// A certificate's dated interval must contain only eligible unlock instants.
+// Elapsed health permits small wall-clock corrections, so epoch membership is
+// checked separately from the preparation expiry at the final sample.
+function periodWindowEnd(period, projection, fromEpochMs, untilEpochMs) {
+  if (!projection?.reliable) return null;
+  if (projection.kind === 'fixed') return inPeriod(period,projection.hour) ? untilEpochMs : null;
+  if (projection.kind !== 'dated' || !projection.segments?.length) return null;
+  for (const segment of projection.segments) {
+    if (!Number.isFinite(segment.startEpochMs + segment.startHour + segment.endHour)) return null;
+    const hour=((segment.startHour%24)+24)%24;
+    if (!inPeriod(period,hour)) return Math.max(fromEpochMs,segment.startEpochMs);
+    const boundary=segment.startHour+(period==='day'?18-hour:hour<6?6-hour:30-hour);
+    if (segment.endHour>=boundary) return Math.min(untilEpochMs,segment.startEpochMs+(boundary-segment.startHour)*3600000);
+  }
+  return untilEpochMs;
+}
 // Only this plain container survives edits; closures/adapters/subscribers never do.
 export function createQuestManager({ profile, clock, random, environment, definitions = DEFINITIONS, log = () => {}, notice = () => {} }, session = {}) {
   session.bindingGeneration = (session.bindingGeneration || 0) + 1;
@@ -121,12 +137,17 @@ export function createQuestManager({ profile, clock, random, environment, defini
       if (!certified?.ok || !environment.validatePlacement(session) || catalog.status !== 'ready' || !continuity(catalog)) { finish(['unsafe_spawn']); return; }
       const remaining = Math.max(0, session.preparationExpiry - s.elapsedMs) + session.durationSeconds * 1000;
       if (!session.targets.every((e) => fullWindowOpen(e.category, e.biz, clock.project(s, remaining)))) { finish(['preparation_failed']); return; }
+      const periodProjection=clock.project(s,Math.max(0,session.preparationExpiry-s.elapsedMs));
+      const untilEpochMs=periodWindowEnd(session.rules.period,periodProjection,s.epochMs,s.epochMs+Math.max(0,session.preparationExpiry-s.elapsedMs));
+      if(untilEpochMs===null){finish(['preparation_failed']);return;}
+      const certificate = { binding, catalogGeneration, runId, from: s.elapsedMs, until: session.preparationExpiry,
+        dated:periodProjection.kind==='dated',fromEpochMs:s.epochMs,untilEpochMs };
       const prepared = profile.prepare(unlockRecord(profile.record, 0));
       if (!prepared.ok) { finish(['preparation_failed']); return; }
-      const certificate = { binding, catalogGeneration, runId, from: s.elapsedMs, until: session.preparationExpiry };
       const unlock = sample();
       // Final pure predicates then the unlock write; its synchronous duration consumes play time.
       if (!unlock.healthy || unlock.elapsedMs >= certificate.until || unlock.elapsedMs < certificate.from ||
+          (certificate.dated && (unlock.epochMs<certificate.fromEpochMs || unlock.epochMs>=certificate.untilEpochMs)) ||
           !inPeriod(session.rules.period, unlock.hour) || binding !== session.bindingGeneration || runId !== session.runId ||
           environment.catalogGeneration(session.rules.category) !== certificate.catalogGeneration) {
         finish([!unlock.healthy ? 'clock_changed' : unlock.elapsedMs >= certificate.until ? 'preparation_timeout' : 'preparation_failed']); return;

@@ -94,3 +94,10 @@ test('hot rules stay frozen despite replacement definitions',async()=>{
 test('raw reread reaching closing time or deadline refuses payment',async()=>{
   for(const closure of [true,false]){const f=fixture();f.manager.start('coffee-run');await flush();const before=f.raw;f.onRead=()=>{if(closure)f.hour=22;else f.now=f.session.deadline;};assert.equal(f.manager.purchase(f.session.targets[0].id).ok,false);assert.equal(f.profile.record.balanceCents,100000);if(closure)assert.equal(f.raw,before);else assert.equal(f.profile.record.attempt.reason,'timeout');}
 });
+test('dated unlock certificate rejects a healthy small wall correction outside its certified interval',async()=>{
+  const f=fixture();let offset=0;const sample=f.clock.sample,probe=f.clock.probe;
+  f.clock.sample=()=>({...sample(),preset:'now',epochMs:sample().epochMs+offset,hour:12.5+offset/3600000});f.clock.probe=()=>({...probe(),preset:'now'});
+  f.clock.project=(s,ms)=>({kind:'dated',reliable:true,segments:[{startEpochMs:s.epochMs,endEpochMs:s.epochMs+ms,startHour:s.hour,endHour:s.hour+ms/3600000}]});
+  f.onRead=()=>{if(f.profile.record.attempt?.phase==='active'&&f.profile.record.attempt.deadlineEpochMs===null)offset=-1000;};
+  f.manager.start('coffee-run');await flush();assert.equal(f.session.phase,'terminal');assert.equal(f.session.reason,'preparation_failed');assert.equal(f.session.unlocked,false);assert.equal(f.profile.record.balanceCents,100000);
+});
