@@ -1,0 +1,89 @@
+# IMPLEMENT: coffee-shop-quest
+
+feature: coffee-shop-quest
+design_doc_path: docs/designs/coffee-shop-quest.md
+goldfish_path: docs/egm/coffee-shop-quest/GOLDFISH.md
+goldfish_round_used: 7
+human_review_gate: skipped-solo
+start_date: 2026-12-17
+status: in-progress
+branch: impl/coffee-shop-quest
+base: f483273
+worktree: /tmp/go-to-ann-arbor-coffee-quest
+implementer: solo
+
+The user's explicit instruction and Goldfish's final solo disposition supersede the historical round-7 pending gate. check_gate.py returned CHECK-BY-HAND for that stale copy. Human review was skipped (solo mode); proceeding under the user's sole judgment. Elephant loaded README navigation, browser lifecycle/save/hot retention, storefront/category data, controller transport and collision paths, golf integration, and town clocks. The approved design alone governs behavior. Main working-tree README/PEANUTS edits are untouched.
+
+## Phases
+
+| Phase | Status | Commit / push |
+|---|---|---|
+| 1 Pure core, VM loader, three Node suites | done | this phase commit; push follows |
+| 2 Shop/terrain/controller integration | planned | pending |
+| 3 Main adapters, clocks, lifecycle, input and guards | planned | pending |
+| 4 UI/map/controller/touch/page/styles | planned | pending |
+| 5 Three READMEs | planned | pending |
+
+Build producers before consumers in the user's exact phase order. Commit and push after each phase; update this ledger in each commit. Only the design's 21 implementation files and process ledgers may change. No merge to main.
+
+## Files touched
+
+| path | change | status |
+|---|---|---|
+| Web/js/shop-hours.js | shared schedules and dual-clock math | done |
+| Web/js/quest-profile.js | canonical saved wallet transactions | done |
+| Web/js/drink-quests.js | definitions, catalog, geometry, draw | done |
+| Web/js/quest-system.js | retained lifecycle and admission boundary | done |
+| tests/quest-module-loader.mjs | restricted production VM loader | done |
+| tests/quest-profile.test.mjs | profile fault and transaction tests | done |
+| tests/quest-system.test.mjs | lifecycle and deadline tests | done |
+| tests/drink-quests.test.mjs | source, schedule, geometry tests | done |
+| Web/js/shop-types.js | schedule wrapper/frontage/generation | planned |
+| Web/js/terrain.js | grid/streamed-ground readiness | planned |
+| Web/js/controllers.js | policy/placement/read-only local queries | planned |
+| Web/js/main.js | compose adapters and guard all action paths | planned |
+| Web/js/quest-ui.js | presentation/modal/markers | planned |
+| Web/js/city-map.js | dynamic cells/modal/teleport guards | planned |
+| Web/js/gamepad-controls.js | quest focus and ownership | planned |
+| Web/js/touch-controls.js | scoped action suppression | planned |
+| Web/index.html | quest markup | planned |
+| Web/css/style.css | quest HUD styles | planned |
+| Web/js/README.md | module ownership | planned |
+| Web/README.md | page controls/persistence | planned |
+| README.md | developer navigation | planned |
+
+## Exported API and adapter contracts
+
+Pending implementation; document signatures and plain retained state here as each module lands.
+
+## Open questions and drift
+
+None identified. Rendered entrances, verified spawn coordinates, host and gameplay checks remain unobserved acceptance tasks, not design ambiguities. No audit observations have been added.
+
+## Verification
+
+- Gate: check_gate.py => CHECK-BY-HAND (historical pending copy); resolved by final solo disposition and user's explicit current instruction. No gate document changed.
+- Environment: Node v23.7.0.
+- Initial worktree: clean, base f483273; branch impl/coffee-shop-quest.
+- Running-game acceptance: outstanding; nothing observed.
+
+## Phase 1 API (production exports)
+
+All pure functions import only other allow-listed pure modules. Return values crossing VM realms are compared after JSON conversion in tests.
+
+- `shop-hours.js`: `HOURS` (category → [open, close, ramp hours]), `PRESETS` (midday 12.5, golden 18.75, twilight 20.5, midnight .25); `categoryShare(category,hour) → number|NaN`; `businessThreshold(biz) → number|NaN`; `isOpen(category,biz,hour) → boolean`; `openInterval(category,biz) → {start,end}|null` in unwrapped local hours; `fullWindowOpen(category,biz,projection) → boolean`. Projection is `{kind:'fixed',reliable,hour}` or `{kind:'dated',reliable,segments:[{startEpochMs,endEpochMs,startHour,endHour}]}`. Closing exactly at end is refused. `worldHour(preset,epochMs,townTime,cache={}) → hour`; cache holds minute/hour. `projectWorld(preset,epochMs,durationMs,townTime) → projection`, bisects timezone changes to 1 ms. `createElapsedState({epochMs,performanceMs,timeOrigin}) → {epochOrigin,performanceOrigin,timeOrigin,lastPerformance,bias,elapsedMs,fault}`; `sampleElapsed(state,sample) → {healthy,elapsedMs,epochMs,reason?}` mutates retained plain state. Fault is `clock_changed`; creation/capability errors are `clock_unavailable`.
+- `quest-profile.js`: constants `PROFILE_VERSION`, `QUEST_IDS`, `PHASES`, `REASONS`; `normalizeName(name) → normalized string`; `parseDestinationId(id) → {category,normalizedName,x,z}|null`; `runIdentity(counter) → canonical string`; `canonicalRecord(record) → ordered record`; `validateRecord(record) → {ok,record? ,reason?}`; `initialRecord() → record`; replacement builders `startRecord(record,questId,startPreset)`, `activateRecord(record,targetIds)`, `unlockRecord(record,deadlineEpochMs)`, `purchaseRecord(record,destinationId,rules?)`, `failureRecord(record,reason,penaltyCents=0) → record`. Invalid transitions throw. `createProfileStore({readRaw,writeRecord},state={}) → {state,initialize,read,compare,prepare,persist,commit,retry,record,fault}`. `readRaw() → string|null` or throws; `writeRecord(record) → true|false` or throws, with false/throw guaranteeing no mutation. `prepare(replacement,{retry=false,allowed:rawStrings=[]}={}) → {ok,record,expected}|{ok:false,reason}`, doing validation/read comparison before admission; `persist(prepared)` performs only the immediate synchronous write/acknowledgement. `commit(replacement,options)` composes them. `retry(pendingFailure=null)` never replays purchase replacements. Methods return `{ok,record?,reason?}`; `read/compare` also include raw. Retained state is `{record?,fault?}`. Fault reasons: storage_read, storage_write, unsupported_adapter, malformed_json, unsupported_version, invalid_record, unexpected_absence, storage_conflict. Durable phases: preparing, active, succeeded, failed; reasons: success, timeout, abandoned, left, preparation_timeout, unsafe_spawn, preparation_failed, destination_unavailable, clock_changed. Exact profile/attempt fields follow the design, with no extra saved fields.
+- `drink-quests.js`: `SOURCE_MANIFEST` (exact approved 78 rows), empty `GROUP_OVERRIDES`, `RULES`, `DEFINITIONS`; `inPeriod(period,hour) → boolean`; `destinationId({category,name,x,z}) → canonical string`; `sourceInventory(signs,rawTypes,{pinned=true}={}) → {status,sources,manifest?,reason?}` accepts the actual packed seven-value GEO sign rows; `groupSources(sources,{separateBranches=(a,b)=>false}={}) → {groups,collisions:category[]}`; groups include id, canonical source fields and members. `inRadius(group,rules=RULES) → boolean`; `searchCell(point,rules) → {id,x,z,size}`; `areaLabel(point,{neighborhoodAt,historicDistrictAt,nearestRoads}) → string`; `doorway(bay) → {x,y,z}`; `resolveEntrance(group,frontages,local,labels={},rules) → resolved entry|{status,id?,members?,reason?}`; `buildCatalog(inventory,frontages,local,labels,rules) → {cafe,bar}`, each `{status,entries,inspection}` (pending/invalid prerequisite returns a status envelope); `shortestTour(spawn,targets) → metres`; `timeLimit(tourMetres,rules) → seconds`; `drawTargets(entries,spawn,random,projectionForDuration,rules) → {ok,targets,durationSeconds,rounds}|{ok:false,reason,message}`; `entranceContinuous(frozen,current,tolerance=.01) → boolean`; `purchaseEligible(entry,player,local,hour,rules) → {ok,reason?}`; `reachShapeBlocked(from,to,shape,margin=.05) → boolean`; `spawnCandidates(roads,sidewalkBand=4.6,rules) → [{x,z,d2,heading}]`.
+- Drink adapter shapes: frontages `{sign,own,category,biz,x,z,width,ux,uz,nx,nz,baseY,polygon,record,doorLeft}`. Resolved entries retain group identity/members plus `status:'ready',interactionSignId,biz,category,bay,door,standing,nx,nz,polygon,cell,area,offset`. Local adapter `{ready,reason?,exteriorGroundAt(x,z,referenceY)→{ready,height},personSpaceClear(position,{structural?,rules})→boolean,reachClear(from,to,{structural?,ignore?,rules})→boolean}`. Player purchase shape `{mode,x,y,z,floorHeight,grounded,jumping,jumpPrep,swimming,riding,bus,sitting,swing,fall,ragdoll,chute}`. Shapes are polygon prisms `{polygon,minY,maxY}` or AABB/OBB `{x,z,hx,hz,yaw|cos/sin,minY,maxY}` / `{minX,maxX,minZ,maxZ,minY,maxY}`. Label helpers return names/objects with name; roads use distance/dist. Catalog states ready, catalog_loading, catalog_fault, excluded; local states local_loading/local_fault. Door defects: invalid_owned_frontage, no_clear_exterior_point, no_owned_frontage; metadata faults source_shape/source_manifest/opening_identity_conflict.
+- `quest-system.js`: `SESSION_PHASES`, `FAILURE_ORDER`; `createQuestManager({profile,clock,random,environment,definitions=DEFINITIONS,log,notice},session={}) → manager`. Manager API: `state()`, `availability(questId)→{available,reason?,hour?,preset?,warning?,count?}`, `start(questId)→{ok,runId?,reason?}`, async `prepare()`, `tick()`, `purchase(destinationId)→{ok,success?,reason?}`, `recover()`, `retrySaving()`, `abandon()`, `pageHide()`, `may(action)→boolean`, `subscribe(fn)→unsubscribe`, `reattach()`, `invalidate()`, `remainingSeconds()→nonnegative integer`, plus plain `session`. Runtime phases preparing_location, targets_chosen, activation_committed, certifying, playing, terminal. Clock `{sample()→{healthy,elapsedMs,epochMs,hour,preset},probe()→current capability sample,reset(),project(sample,durationMs)→projection}`. Environment `{activity()→reason|null,catalog(category)→{status,entries,generation},catalogGeneration(category)→generation,prepareLocation(session,{runId,bindingGeneration,current})→Promise<{ok,position?,reason?}>,renderLocked(session,current)→Promise,validatePlacement(session)→boolean,certify(session,current)→Promise<{ok}>,validatePurchase(target,rules)→{ok,reason?},cleanup(),savePosition()}`. Random `()→[0,1)`; production must quantize to 24 bits. All async mutation must check `current()`; session retains rules, runId/questId, startPreset, phase, preparationExpiry/deadline, unlocked, targets/durationSeconds, chosenSpawn, initialPlacementDone/finalPlacementUsed, bindingGeneration, pendingFailure, reason, catalogLoading, recoveryNotice. No retained adapters/closures.
+- `tests/quest-module-loader.mjs`: `createQuestModuleLoader() → async load(name)→production namespace`; `loadQuestModule` shared instance. vm.SourceTextModule cache is absolute-URL keyed; only four core modules and building-collision/town-clock/city-geodata may load.
+
+## Phase 1 verification
+
+- `node --experimental-vm-modules --test tests/quest-profile.test.mjs tests/quest-system.test.mjs tests/drink-quests.test.mjs`: pass (3 files; direct runs exercise 30 subtests: 8 profile, 10 lifecycle, 12 drink/clock/geometry). Node runner reports file totals in this host; direct per-file runs were inspected.
+- First run exposed packed GEO signs (seven scalar values per row); corrected decoder, preserving original inputs/hash. A VM cross-realm assertion was corrected by serializing the outer array. No design change needed.
+- Per-file `node --input-type=module --check` for all eight added modules/tests: pass.
+- `sh Assets/Tools/check-js.sh`: output inspected, `checked`, no FAILED/syntax errors.
+- `git diff --check`: pass.
+- Source assertions: 761 classifications, 78-entry manifest and digest, all expected 38 cafe/23 bar group memberships, 39/23 raw in-radius signs, independent address triple.
+- Rendered gameplay/endpoint controller clearance/GPU arithmetic qualification: not run; outstanding. Fixture passes are not integration evidence.
