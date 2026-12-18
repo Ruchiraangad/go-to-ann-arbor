@@ -4276,7 +4276,7 @@ async function initApp() {
     if(!questManager || questManager.session.phase!=='playing' || !worldInputOwned())return null;
     const run=questManager.session,player=controllerManager.questPlayerState(),purchased=questProfile.record?.attempt?.purchased || [];
     const catalog=questEnvironment.catalog(run.rules.category);
-    if(catalog.status!=='ready')return null;
+    if(!['ready','catalog_fault'].includes(catalog.status))return null;
     let hour;try{hour=questClock.probe().hour;}catch{return null;}
     const local=questLocal(player);
     return run.targets.filter(t=>!purchased.includes(t.id) && purchaseEligible(t,player,local,hour,run.rules).ok)

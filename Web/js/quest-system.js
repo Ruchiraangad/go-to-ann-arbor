@@ -164,7 +164,11 @@ export function createQuestManager({ profile, clock, random, environment, defini
   }
   function continuity(catalog) {
     const purchased = profile.record?.attempt?.purchased || [];
-    return session.targets.every((frozen) => purchased.includes(frozen.id) || entranceContinuous(frozen, catalog.entries.find((e) => e.id === frozen.id), session.rules.continuityTolerance));
+    return session.targets.every((frozen) => {
+      if (purchased.includes(frozen.id)) return true;
+      const matches = catalog.entries?.filter((e) => e.id === frozen.id);
+      return matches?.length === 1 && entranceContinuous(frozen, matches[0], session.rules.continuityTolerance);
+    });
   }
   function tick() {
     if (!live() || !restricted()) return;
@@ -172,7 +176,9 @@ export function createQuestManager({ profile, clock, random, environment, defini
     if (session.phase === 'playing') {
       const catalog = environment.catalog(session.rules.category);
       session.catalogLoading = catalog.status === 'catalog_loading';
-      if (!session.catalogLoading && (catalog.status !== 'ready' || !continuity(catalog))) finish(['destination_unavailable']);
+      // Catalog-wide faults block future draws. A retained run depends only on
+      // its unfinished entrances, which can remain valid despite another fault.
+      if (!session.catalogLoading && !continuity(catalog)) finish(['destination_unavailable']);
     }
   }
   function purchase(destinationId) {
@@ -181,7 +187,7 @@ export function createQuestManager({ profile, clock, random, environment, defini
     const target = session.targets.find((t) => t.id === destinationId), a = profile.record.attempt;
     if (!target || a.purchased.includes(destinationId)) return { ok: false, reason: 'unselected_or_completed' };
     const catalog = environment.catalog(session.rules.category);
-    if (catalog.status !== 'ready') return { ok: false, reason: catalog.status };
+    if (catalog.status === 'catalog_loading') return { ok: false, reason: catalog.status };
     if (!continuity(catalog)) { finish(['destination_unavailable']); return { ok: false, reason: 'destination_unavailable' }; }
     const geometry = environment.validatePurchase(target, session.rules);
     if (!geometry.ok) { event('refused', geometry.reason); return geometry; }

@@ -69,6 +69,13 @@ test('unrelated/completed entrance changes do not fail a run; unfinished movemen
   const f=fixture();f.manager.start('coffee-run');await flush();f.manager.purchase(f.session.targets[0].id);f.targets[0].standing.x=500;f.manager.tick();assert.equal(f.session.phase,'playing');
   f.targets[1].standing.x=500;f.manager.tick();assert.equal(f.session.reason,'destination_unavailable');
 });
+test('unrelated catalog faults preserve active valid entrances while blocking new draws',async()=>{
+  const f=fixture();f.manager.start('coffee-run');await flush();f.manager.purchase(f.session.targets[0].id);f.targets.shift();f.catStatus='catalog_fault';f.manager.tick();
+  assert.equal(f.session.phase,'playing');assert.equal(f.session.catalogLoading,false);assert.ok(f.manager.purchase(f.session.targets[1].id).ok);
+  f.targets.splice(1,1);f.manager.tick();assert.equal(f.session.reason,'destination_unavailable');
+  const g=fixture();g.catStatus='catalog_fault';assert.equal(g.manager.availability('coffee-run').reason,'catalog_fault');
+  const h=fixture();h.manager.start('coffee-run');await flush();h.targets.push({...h.targets[0]});h.catStatus='catalog_fault';h.manager.tick();assert.equal(h.session.reason,'destination_unavailable');
+});
 test('failed activation ends preparation; retry never resumes or adopts rejected targets',async()=>{
   const f=fixture();let resolve;f.gate=new Promise(r=>resolve=r);f.manager.start('coffee-run');f.reject=true;resolve();await flush();
   assert.equal(f.session.phase,'terminal');assert.equal(f.profile.record.attempt.phase,'preparing');assert.equal(f.session.pendingFailure.attempt.targets.length,0);
