@@ -18,8 +18,8 @@ The user's explicit instruction and Goldfish's final solo disposition supersede 
 
 | Phase | Status | Commit / push |
 |---|---|---|
-| 1 Pure core, VM loader, three Node suites | done | this phase commit; push follows |
-| 2 Shop/terrain/controller integration | planned | pending |
+| 1 Pure core, VM loader, three Node suites | done | cd20553; push blocked pending explicit approval |
+| 2 Shop/terrain/controller integration | done | this commit; push pending approval |
 | 3 Main adapters, clocks, lifecycle, input and guards | planned | pending |
 | 4 UI/map/controller/touch/page/styles | planned | pending |
 | 5 Three READMEs | planned | pending |
@@ -38,9 +38,9 @@ Build producers before consumers in the user's exact phase order. Commit and pus
 | tests/quest-profile.test.mjs | profile fault and transaction tests | done |
 | tests/quest-system.test.mjs | lifecycle and deadline tests | done |
 | tests/drink-quests.test.mjs | source, schedule, geometry tests | done |
-| Web/js/shop-types.js | schedule wrapper/frontage/generation | planned |
-| Web/js/terrain.js | grid/streamed-ground readiness | planned |
-| Web/js/controllers.js | policy/placement/read-only local queries | planned |
+| Web/js/shop-types.js | schedule wrapper/frontage/generation | done |
+| Web/js/terrain.js | grid/streamed-ground readiness | done |
+| Web/js/controllers.js | policy/placement/read-only local queries | done |
 | Web/js/main.js | compose adapters and guard all action paths | planned |
 | Web/js/quest-ui.js | presentation/modal/markers | planned |
 | Web/js/city-map.js | dynamic cells/modal/teleport guards | planned |
@@ -87,3 +87,16 @@ All pure functions import only other allow-listed pure modules. Return values cr
 - `git diff --check`: pass.
 - Source assertions: 761 classifications, 78-entry manifest and digest, all expected 38 cafe/23 bar group memberships, 39/23 raw in-radius signs, independent address triple.
 - Rendered gameplay/endpoint controller clearance/GPU arithmetic qualification: not run; outstanding. Fixture passes are not integration evidence.
+
+## Phase 2 API and verification
+
+- `shop-types.js`: existing `shopOpenShares(hour)→number[]` now maps the pure schedule. New `shopGeneration()→integer`, `shopTypesReady()→boolean`, `shopFrontages()→descriptor[]`. Descriptors are copied read-only views `{sign,own,category,biz,x,z,width,ux,uz,nx,nz,baseY,doorLeft,polygon,record,generation}`; `baseY` is rendered ground + .23, outward is (-uz,ux), door arithmetic stays in drink-quests. Generation advances on types/beginShopBays/bay construction. No bay-allocation algorithm changed.
+- `terrain.js`: `terrainGridReady()→boolean`, `terrainGeneration()→integer`; `inspectGroundReadiness(x,z,radius=0,captured=null)→{ready,status,reason?,entries?}` with entry `{layer,k,generation,status,reason?}`, status queued/built/placed/valid-empty/failed. `prepareGroundAt(x,z,{radius=40,current=()=>true}={})→Promise<{ok,ready?,status?,reason?,entries?,generation?,error?}>`. Captures immutable tile/layer requirements from retained source-key sets; serializes against in-flight ordinary builds, flushes only required placements, validates scene attachment and generation, cancels polling independent of shared work. Reasons include height_grid, missing_source, cache_miss, exhausted_cache_misses, build_error, layer_replaced_or_detached, cancelled, cancelled_or_replaced, ground_build_failed. Ordinary streaming budgets remain intact.
+- `controllers.js` manager methods: `setActionPolicy(fn|null)`, `actionAllowed(action,details={})→boolean`; callback must return true to allow, absent means unrestricted. Guarded transport methods return false before side effects. `restoreActiveTo(x,z,heading,savedAltitude,authorize)→existing destination|false` requires immediate `authorize()===true`; ordinary `teleportActiveTo` stays guarded. `placeQuestPerson({x,y,z},heading,authorize)→boolean` validates endpoint, releases transport, clears incapacity/motion, places person exactly; no distant fallback. `exteriorBaseHeight(x,z,mode='person',referenceY)→height` factors the existing bridge/base branch. `exteriorGroundAt(x,z,referenceY)→{ready,height?}` excludes activity/roof supports. `readPersonFloor(x,z,feetY)→height` freshly scans current roof candidates without changing standing cache. `localObstacleSnapshot(x,z,radius=6,{structural=false,extra=[]}={})→shape[]` scans current colliders and read-only own vehicle/trailer, loose launched boats and current train solids; ignores parked/temporary bodies for structural scans. `personSpaceClear(position,{structural=false,extra=[],rules={personRadius:.48,personHeight:1.9},snapshot=null}={})→boolean` uses actual buildingContact/collisionBody predicates and current vertical intervals; support below feet is permitted. `questPlayerState()→purchase player shape` uses actual current physical/transport/incapacity state and freshly computed floor height.
+- Syntax checks for all three changed modules: pass. `sh Assets/Tools/check-js.sh`: inspected, checked/no FAILED. `git diff --check`: pass. Focused three-file suite rerun: pass.
+- Runtime terrain queued/empty/missing/replacement cases, actual guarded train/bus/vehicle calls, and endpoint clearance extraction: outstanding, not claimed from syntax or pure tests.
+
+## Commit / remote state
+
+- Phase 1 committed `cd20553` (pure core and tests).
+- Phase 1 push was rejected by automatic approval review: source payload to external origin requires explicit destination/payload approval despite user's general phase-push instruction. Asked asynchronously for approval to push implementation source/tests/ledger to git@github.com:Ruchiraangad/go-to-ann-arbor.git, impl/coffee-shop-quest, after each phase. Approval remains pending; do not bypass the rejection. Local independent implementation continues.
