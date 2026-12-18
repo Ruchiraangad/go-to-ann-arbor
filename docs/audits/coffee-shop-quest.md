@@ -380,7 +380,7 @@ Coordinates below are production-query outputs at 6 decimals, not source sign ce
 | bar | The Grotto - Watering Hole | 294 / 188 | (-107.701381,26.403750,17.546978) | (-107.666147,25.967575,16.948013) | 26.490000 / 25.938932 | pass / pass |
 | bar | Uplift | 503 / 130 | (-230.352840,19.576667,-52.033571) | (-229.753018,19.145781,-52.018941) | 19.314896 / 19.006066 | pass / pass |
 
-Excluded groups, both tiers (all observed no_owned_frontage):
+Excluded groups, both tiers (nine no_owned_frontage and two no_clear_exterior_point):
 
 - cafe: `["drink-destination",1,"cafe","jasmine",516,179]` — no_owned_frontage.
 - cafe: `["drink-destination",1,"cafe","sweetwaters coffee & tea",573,458]` — no_owned_frontage.
@@ -393,3 +393,15 @@ Excluded groups, both tiers (all observed no_owned_frontage):
 - bar: `["drink-destination",1,"bar","old town tavern",-111,-10]` — no_clear_exterior_point.
 - bar: `["drink-destination",1,"bar","alley bar",-76,-4]` — no_owned_frontage.
 - bar: `["drink-destination",1,"bar","gandy dancer jazz",529,-843]` — no_owned_frontage.
+
+## Actual Lamp runtime replacements — 2026-12-18
+
+Host: same headed Chromium/RTX WebGL 2 desktop, phone tier, source 3811b87. A minimal temporary webkit.messageHandlers.lampLive.postMessage collector enabled the checked-in runtime's real hot/keep path; changes delivered through real __lampLive. HTTP responses appended a changing module execution revision (main, quest-system, quest-profile, drink-quests), without changing the questSessionV1 keep factory or inputs. A deterministic random adapter fixture selected a long trio. This tests the actual Lamp module-fetch/reexecution/keep/disposal machinery in Chromium, not the native preview application's storage or delivery integration.
+
+| Setup | Expected | Observed | Result |
+|---|---|---|---|
+| Coffee Start in car with old adapter readiness Promise deliberately never settling; edit main through __lampLive | Keep same preparing run and original transport until new adapter places safely | New main/manager, same questSessionV1 object and runId, car at (-23,28.54333333333334,228), Midday, balance100000. Runtime reported rerun/restored/shown. New real readiness then placed grounded person at (616.5,39.473697916666666,106) and unlocked | pass |
+| Active edits to quest-system, quest-profile, drink-quests, then main | Replace implementations without reroll, deadline reset, recovery fee or time change | New manager each time, exact same retained session object. Curious Coffee (-17,-368), Drip House and Vertex remained targets; D1010; elapsed deadline1021046.5 and epoch deadline1797630806417 unchanged across all four edits. Midday/person/location and balance100000 unchanged. Execution revisions advanced for the edited modules; runtime reports restored/shown | pass; zero-purchase progress fixture |
+| Abandon after four edits | Cleanup current implementation and charge once | Terminal/restricted=false, balance99500, may(transport)=true, person, Midday | pass |
+
+The initial harness waited on container.phase instead of manager.session.phase; it was stopped and rerun with the corrected inspection path. That harness error is not a production failure. Console emitted transient WebGL program-invalid warnings during the hot rerun; subsequent runtime frame reports continued at roughly 50 FPS. No screenshot after the swaps was inspected in this batch, so no post-swap visual claim. Retention after a nonempty purchased list and a Now preset edit still need dedicated observation.
