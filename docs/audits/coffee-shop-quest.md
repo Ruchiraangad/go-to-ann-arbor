@@ -474,3 +474,25 @@ Highest-D trios enumerated from the actual Midday cafe/Midnight bar phone catalo
 | bar | Casey's Tavern; Champs Lounge; LIVE | 3270.631778 | 770 | outstanding |
 | bar | Casey's Tavern; The Garage Bar; Uplift | 3270.130510 | 770 | outstanding |
 | bar | Casey's Tavern; The Blind Pig / 8 Ball Saloon; The Garage Bar | 3266.542909 | 770 | outstanding |
+
+## Held-key, advancing Now and nonempty hot progress — 2026-12-18
+
+Same headed Chromium/RTX phone tier; code07aba40. Minimal Lamp message-handler host, actual __lampLive replacements and HTTP module execution revisions as above. Date.now supplied a stable offset starting at Detroit12:30 while advancing with the real clock; performance APIs unchanged except the explicit reset fixture. Endpoint placement is a controlled fixture, not walking evidence.
+
+| Setup/input | Expected | Observed | Result |
+|---|---|---|---|
+| Now Start, Curious purchase via F, then actual edits main/manager/profile/definitions | Retain purchased objective, identity, wallet and both deadlines; Now advances | All four edits: same lasting container, new manager, run1, unchanged three IDs, purchased Curious, balance99500, elapsed deadline1016234 and epoch1797616069335. Hour12.516758333333334→12.522734722222223, preset now throughout; execution revisions advanced | pass |
+| Trusted W held before main edit; trusted repeat after edit; release then fresh press | Repeats cannot reassert movement; fresh press works | Before forward=true; repeat=true/isTrusted=true after edit with forward=false; keyup then repeat=false/isTrusted=true fresh press gives forward=true | pass |
+| Override real catalog adapter status to catalog_fault while keeping actual current entries | Active unfinished valid entrances remain usable | Playing, catalogLoading=false; real contextual target/purchase button remains available at Drip; actual F commits99500→99000, purchased2, same deadlines | pass; adapter status fault fixture |
+| Remove remaining unfinished Vertex from current fault catalog | End only affected run, block new draws while fault remains | destination_unavailable terminal free,99000; availability catalog_fault | pass |
+| Real Start with renderLocked Promise held; advance production wall source60100 ms, tick, then release old render Promise | Preparation timeout free, no targets/unlock, stale callback inert | failed preparation_timeout, targets[], deadline null,99000; late callback leaves terminal unchanged | pass; delayed-render/clock fixture |
+| Fresh Start, replace performance.timeOrigin with +1, tick, restore property | Source reset fails free | clock_changed terminal, no targets/deadline,99000, owner world | pass; actual host adapter reset fixture |
+| Delete key after acknowledged history, then actual cold reload | Genuine cold absence initializes documented new history | New page balance100000, preset now, hour12.5129825, owner world, fault null | pass; documented cold-absence limitation |
+
+A concurrent screenshot after the four edits was captured while the harness had already moved to its next endpoint. It does not qualify stable hot rendering. A separate stable-spawn before/after test below avoids that ambiguity.
+
+## Stable hot-rendering defect investigation — 2026-12-18
+
+Same host/code07aba40; actual Now Start at the verified phone spawn, no endpoint placement after Start. Before and after a real main edit, current person state/position remained grounded (616.5,39.473697916666666,106), no incapacity, same run/targets/balance100000, same elapsed deadline575134.8 and epoch1797615624432, same camera position(616.5898445261201,42.24040239739455,110.77972878959103), same lasting container and new manager. Now advanced12.515476111111111→12.517315. Actual before/after images inspected after1.2/1.5 seconds settling. Before: person visible on sidewalk. After: person absent, scene darker; quest UI/countdown still present. Console reports INVALID_OPERATION: useProgram: program not valid. **State retention pass; stable visual hot acceptance fails on this host fixture.**
+
+Quick Abandon afterward charged500 once to99500, released restriction and retained physical state. Read-only baseline comparison against f483273 is running to identify whether the visual defect belongs to quest integration or the existing renderer/runtime lifecycle. No Three.js bundle or Lamp runtime edit made. Do not claim complete hot visual acceptance from preserved data alone.
