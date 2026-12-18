@@ -244,3 +244,7 @@ Actual Lamp runtime module-edit acceptance now runs in a separate headed Chromiu
 - Same-page acknowledged deletion and malformed JSON blocked refill, preserving committed99000. Restored exact raw + actual keyboard Enter Retry reconciled successfully; injected raw-read throw blocked Start, actual Retry touch tap cleared fault without replay. Clock_changed terminal was expected after deliberately undoing the earlier forward-wall fixture; no penalty. Full details/limits in audit.
 - Walking harness cm.traffic reference corrected to explicit production trafficSystem.network; no on-foot qualification result yet.
 - main stdin syntax passes; check-js inspected: checked/no FAILED; diff --check passes. Focused three-file test command rerun after ledger cleanup passes (45 subtests). No new pure-module API/enum change.
+
+## Distant full-tier retest passed — 2026-12-18
+
+fd1767f readiness fix committed/pushed. Exact full-tier helicopter (3000,150,3000), verticalSpeed20 setup now unlocked safely after preparation: grounded person/fresh floor at (616.5,39.558437500000004,106), north heading -3.122797874467245, validatePlacement=true, no incapacity/riding state, remaining570 equals D570, Midday and balance100000 preserved. Screenshot inspected: sidewalk,9:30,0/3,$1000,paid Abandon. This supersedes the prior distant acceptance failure on the fixed code. Phone/fault/foot batch still running. Documentation-only update; public APIs unchanged; main stdin syntax/45-subtest results already pass; check-js inspected checked/no FAILED and diff --check passes.

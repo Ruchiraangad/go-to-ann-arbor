@@ -1,11 +1,11 @@
 # Café and bar quest implementation verification
 
-Status: **implementation acceptance pending; design contracts resolved**. Updated 2026-12-17. This artifact records checked source inputs and the running-game results to collect while implementing `docs/designs/coffee-shop-quest.md`. It does not require nonexistent implementation results before final design review.
+Status: **implementation acceptance pending; design contracts resolved**. Updated 2026-12-18. This artifact records checked source inputs and the running-game results to collect while implementing `docs/designs/coffee-shop-quest.md`. It does not require nonexistent implementation results before final design review.
 
 ## Settled decisions
 
 - Browser release is required; Lamp preview is optional. Supported preview plays/reloads/instances share a persistent project wallet.
-- Required release test baseline: one recorded desktop Chromium/WebGL 2 environment on full and streaming tiers. Record exact versions, OS/device/GPU/backend and inputs during implementation testing; no runtime environment is claimed tested here.
+- Required release test baseline: one recorded desktop Chromium/WebGL 2 environment on full and streaming tiers. Record exact versions, OS/device/GPU/backend and inputs during implementation testing; actual tested environments and their limits are recorded in the dated sections below.
 - Elapsed adapter: performance time plus a retained high-water wall/performance offset. Forward wall adjustments/sleep consume time; a backward discrepancy over 2,000 ms or source reset fails.
 - Purchases use exterior-level point checks, clear endpoint person bodies, and a short reach segment. Continuous walking-surface topology and swept walking-corridor certification are outside this version.
 - Spawn is the deterministic 0.5 m State Street sidewalk-grid search within 40 m (widened from 20 m in design round 5); coordinates/heading are runtime outputs to inspect.
@@ -425,3 +425,7 @@ Same accelerated browser environment; full then phone; source a9519fb (implement
 | Restore expected raw; inject raw getItem throw, Start; restore reads and actual Retry touch tap | Block Start until successful explicit read/write reconciliation | Start storage_read, balance99000; touch Retry cleared fault without replay, terminal/world and balance99000 | pass |
 
 Source diagnosis of the distant-readiness failure: questGroundAndHouses prepared remote ground, then yielded for house work while ordinary streaming still followed the old distant transport. That wait could discard the just-prepared tiles before placement/certification. The same ordering invalidated the endpoint fixture baseline. Scoped main fix adds a final prepareGroundAt after all house waits, immediately before returning to placement. Retest is running; no successful corrected distant Start claimed here yet. Walking harness also initially referenced cm.traffic before interaction had assigned it; corrected to the explicitly exposed production trafficSystem.network. This harness error is not a game failure.
+
+## Corrected distant full-tier Start — 2026-12-18
+
+Same accelerated full-tier host; code fd1767f. Retested the exact distant moving-airborne setup: helicopter at (3000,150,3000), verticalSpeed20, Midday, wallet100000. Expected: readiness survives house waits, safe on-foot unlock with full D and no spending/time change. Observed: phase playing, spawn (616.5,39.558437500000004,106), heading -3.122797874467245; person grounded, fresh floor equals feet, no jump/fall/ragdoll/bus/sitting/swing/riding state, validatePlacement=true, remaining570 and duration570. Balance100000. Inspected screenshot: exterior sidewalk, timer9:30,0/3, paid Abandon, $1000 wallet. **Pass**; this supersedes the earlier distant-Start failure for the corrected code. Subsequent phone/fault/foot batch remains in progress.
