@@ -318,3 +318,78 @@ Host: headed Chromium 161.0.8219.4, Playwright 1.66.1, Linux 6.18.58.1-microsoft
 | Actual production terrain API, temporary required scene/layer fixtures | Distinguish readiness and failure; cancellation cannot await hung factory | Built unattached queued/not-ready; flush yields placed; built-null and null factory valid-empty/ready; deleted exhausted source failed then missing_source; throwing factory build_error; cancellation returned cancelled in16 ms during pending shared work; replaced generation cancelled_or_replaced | pass; production methods with injected layer inputs |
 
 Full/phone all-entrance sweep is in progress. Screenshots and controlled endpoint checks do not establish walking-trio pace; required walking and actual Lamp edit checks remain outstanding.
+
+## Full and streaming entrance sweep — 2026-12-18
+
+Same accelerated desktop host as above, source a9440d8, full then phone tier, Midday for cafes and Midnight for bars. Each of all 50 resolved entrances per tier used the real dedicated person placement, production ground/house readiness, fresh controller player/floor state and production validatePurchase. Expected: grounded exterior standing point, attached required presentation, clear endpoint bodies and reach, correct floor/range/opening. Observed: 100/100 placement+readiness+geometry checks passed; balance stayed 99500 throughout. The 11 exclusions remained excluded on both tiers; catalogs ready, 31 cafes and 19 bars. No purchases or walking routes were simulated by this sweep.
+
+Full-tier canvas captures were inspected for all 50 entrance fixtures in six contact sheets. Door sides match the catalog and the player stands outside the rendered frontage; dark bar interiors/neon and closed cafe shaders remain consistent with the selected time and opening identity. Trees, lamp posts and a passing vehicle partially obscure some inspection camera views (especially mash); this is not a promise of unobstructed sightlines from every viewpoint. Stepped/sloped facades are visible at Misfit, Moka, Stray Hen and Vertex: the validated base-to-standing differences remain within the specified 1.5 m contract; no continuous walking-corridor claim is made. Some first close-up shots crop the sign label. Streaming placement/readiness/geometry was checked for every entrance; separate streaming per-door screenshots were not captured in this batch.
+
+Coordinates below are production-query outputs at 6 decimals, not source sign centres. X/Z are identical across full/phone; Y varies with terrain tier sampling. Archival IDs remain those in the source-group inventory; sign/biz is the selected interaction identity, not necessarily every grouped sign.
+
+| Category | Venue | Sign / biz | Full door (x,y,z) | Full standing (x,y,z) | Phone door Y / standing Y | Full / phone local check |
+|---|---|---|---|---|---|---|
+| cafe | Afternoon Delight | 89 / 132 | (175.647160,31.918750,-0.033571) | (176.246982,31.805144,-0.018941) | 31.811563 / 31.727924 | pass / pass |
+| cafe | Amer's Delicatessen | 70 / 46 | (615.510256,39.685000,83.799934) | (616.110206,39.484977,83.792243) | 39.656198 / 39.566310 | pass / pass |
+| cafe | Argus Farm Stop - Packard Cafe | 723 / 135 | (1076.512148,27.939583,1534.114577) | (1076.973080,27.853752,1533.730466) | 27.814479 / 27.708262 | pass / pass |
+| cafe | Café Zola | 227 / 215 | (-75.299149,26.856042,-105.536884) | (-75.326812,26.754344,-104.937522) | 26.834063 / 26.729629 | pass / pass |
+| cafe | Chicago Reds | 71 / 143 | (615.610256,39.685000,91.599934) | (616.210206,39.494185,91.592243) | 39.656198 / 39.533571 | pass / pass |
+| cafe | Crazy Wisdom Tearoom | 258 / 210 | (-25.296591,27.847188,-140.549156) | (-24.697224,27.551551,-140.521599) | 27.843438 / 27.551551 | pass / pass |
+| cafe | Cupsnchai | 453 / 49 | (76.029609,29.704479,-19.299452) | (76.629198,29.614880,-19.277245) | 29.704479 / 29.614880 | pass / pass |
+| cafe | Curious Coffee | 32 / 125 | (-16.969833,25.528750,-365.299431) | (-16.370260,25.429320,-365.276806) | 25.550000 / 25.452861 | pass / pass |
+| cafe | Curious Coffee | 467 / 152 | (80.829609,28.747917,-148.399452) | (81.429198,28.564135,-148.377245) | 28.752500 / 28.610064 | pass / pass |
+| cafe | Ding Tea | 261 / 250 | (558.200000,39.252917,191.000000) | (558.200000,39.051000,191.600000) | 39.278125 / 39.043375 | pass / pass |
+| cafe | Hyperion Coffee Co | 409 / 48 | (-68.702356,27.715833,15.561357) | (-68.656339,27.469420,14.963125) | 27.690000 / 27.454408 | pass / pass |
+| cafe | Jabal Coffee House | 705 / 146 | (351.299322,34.095000,-216.534057) | (351.898779,33.946916,-216.508548) | 33.830937 / 33.660473 | pass / pass |
+| cafe | Lab Cafe | 333 / 206 | (478.451068,38.213750,17.583676) | (478.420075,37.868428,18.182875) | 38.024687 / 37.828105 | pass / pass |
+| cafe | M-36 Coffee Roasters | 99 / 98 | (1055.033540,38.945208,507.351510) | (1055.047173,38.385966,507.951356) | 38.956146 / 38.430705 | pass / pass |
+| cafe | Misfit Society Coffee Club | 490 / 124 | (1052.647160,38.577500,570.533571) | (1052.047339,37.250483,570.548201) | 38.477500 / 37.260689 | pass / pass |
+| cafe | Moka and Co | 211 / 169 | (-10.525251,29.851458,112.799601) | (-11.124952,28.726484,112.780663) | 29.827396 / 28.900916 | pass / pass |
+| cafe | Quickly | 194 / 26 | (1225.924893,40.436042,524.861887) | (1225.915058,40.121720,524.261968) | 40.450208 / 40.333052 | pass / pass |
+| cafe | Recess Work & Play Cafe | 486 / 238 | (-129.277890,25.901875,-48.200486) | (-128.678255,25.715262,-48.179569) | 25.901875 / 25.703386 | pass / pass |
+| cafe | RoosRoast Coffee | 204 / 243 | (53.534661,29.683438,0.953923) | (53.500103,29.488356,1.552927) | 29.683438 / 29.495626 | pass / pass |
+| cafe | Sharetea | 73 / 86 | (615.500000,39.636875,77.050000) | (616.100000,39.459771,77.050000) | 39.656198 / 39.565589 | pass / pass |
+| cafe | Starbucks | 34 / 68 | (614.276215,39.348802,16.174570) | (614.875893,39.205477,16.154909) | 39.402812 / 39.212966 | pass / pass |
+| cafe | Stray Hen Cafe | 201 / 203 | (379.799095,37.039167,-90.461948) | (379.770555,35.655941,-89.862627) | 37.014792 / 35.786924 | pass / pass |
+| cafe | Sweetwaters | 182 / 117 | (-106.700292,26.674792,-86.478386) | (-106.684082,26.179925,-87.078167) | 26.791823 / 26.162340 | pass / pass |
+| cafe | Sweetwaters | 295 / 34 | (548.486273,39.625000,41.041543) | (548.508687,38.674647,40.441962) | 39.473750 / 38.767220 | pass / pass |
+| cafe | Tea Ninja | 299 / 171 | (521.299420,38.792500,19.673311) | (521.276580,38.404130,20.272876) | 38.708646 / 38.358362 | pass / pass |
+| cafe | TeaHaus | 274 / 5 | (107.026073,27.415000,-306.299575) | (106.426392,26.948491,-306.319130) | 27.468229 / 26.966630 | pass / pass |
+| cafe | The Drip House | 316 / 63 | (-172.500000,45.086042,1670.300000) | (-171.900000,44.318333,1670.300000) | 44.809167 / 44.013500 | pass / pass |
+| cafe | The Jefferson Market | 169 / 111 | (-570.300000,27.668750,419.500000) | (-570.300000,27.224750,418.900000) | 27.811563 / 27.337417 | pass / pass |
+| cafe | Turkish Village Cafe | 197 / 66 | (66.632742,30.030000,21.697413) | (66.655802,29.676306,21.097856) | 29.992500 / 29.686843 | pass / pass |
+| cafe | UniTea | 83 / 52 | (507.533500,38.703229,211.682990) | (507.521258,38.397133,211.083115) | 38.764792 / 38.409713 | pass / pass |
+| cafe | Vertex Coffee Roasters | 220 / 38 | (1367.700197,40.589167,501.517773) | (1367.713528,39.567762,502.117625) | 40.486667 / 39.569195 | pass / pass |
+| bar | Ashley's Ann Arbor | 12 / 193 | (616.500000,39.735313,170.800000) | (617.100000,39.631333,170.800000) | 39.849375 / 39.741219 | pass / pass |
+| bar | Bløm Mead + Cider | 466 / 55 | (81.129609,28.747917,-156.499452) | (81.729198,28.473885,-156.477245) | 28.752500 / 28.550064 | pass / pass |
+| bar | Casey's Tavern | 0 / 33 | (332.044764,9.312917,-913.134122) | (332.319172,8.524393,-913.667694) | 9.999792 / 8.756675 | pass / pass |
+| bar | Champs Lounge | 193 / 180 | (1224.325107,40.436042,524.888113) | (1224.315273,40.144602,524.288194) | 40.450208 / 40.326725 | pass / pass |
+| bar | Conor O'Neill's | 55 / 97 | (-34.216416,28.752292,87.450705) | (-33.616945,28.514565,87.475893) | 28.714792 / 28.405790 | pass / pass |
+| bar | Good Time Charley's | 7 / 210 | (1118.565685,39.005417,527.065685) | (1118.989949,38.883588,526.641421) | 39.007500 / 38.892974 | pass / pass |
+| bar | HopCat | 252 / 130 | (534.425362,39.625000,79.633286) | (533.825397,38.735955,79.639807) | 39.473750 / 38.837231 | pass / pass |
+| bar | Jolly Pumpkin | 45 / 131 | (-7.729979,29.352812,51.299438) | (-8.329557,28.810402,51.276954) | 29.380833 / 28.745388 | pass / pass |
+| bar | LIVE | 429 / 231 | (-224.789297,21.196875,-176.450966) | (-224.190021,20.972817,-176.421493) | 21.196875 / 20.972817 | pass / pass |
+| bar | mash | 319 / 103 | (129.632668,30.261458,-96.800707) | (129.608198,29.993944,-96.201207) | 30.254375 / 29.989940 | pass / pass |
+| bar | North Star Lounge | 471 / 38 | (191.500000,26.895417,-409.200000) | (192.100000,26.711500,-409.200000) | 26.829167 / 26.636125 | pass / pass |
+| bar | Old German | 42 / 91 | (-106.030167,26.856042,-132.700569) | (-106.629740,25.909179,-132.723194) | 26.834063 / 25.959603 | pass / pass |
+| bar | Rick's American Cafe | 191 / 237 | (1148.000000,39.373333,573.800000) | (1147.400000,38.487250,573.800000) | 39.477917 / 38.689167 | pass / pass |
+| bar | Scorekeepers | 82 / 206 | (514.500000,38.707708,81.950000) | (515.100000,38.602240,81.950000) | 38.804583 / 38.710927 | pass / pass |
+| bar | The Blind Pig / 8 Ball Saloon | 403 / 219 | (-230.147160,19.576667,-60.466429) | (-229.547339,19.365946,-60.451799) | 19.314896 / 19.179094 | pass / pass |
+| bar | The Brown Jug | 192 / 83 | (1166.701232,39.521458,525.544376) | (1166.667950,39.422098,524.945300) | 39.644479 / 39.550203 | pass / pass |
+| bar | The Garage Bar | 425 / 94 | (1127.690001,38.108333,620.700062) | (1128.289954,37.713135,620.692563) | 38.108750 / 37.599773 | pass / pass |
+| bar | The Grotto - Watering Hole | 294 / 188 | (-107.701381,26.403750,17.546978) | (-107.666147,25.967575,16.948013) | 26.490000 / 25.938932 | pass / pass |
+| bar | Uplift | 503 / 130 | (-230.352840,19.576667,-52.033571) | (-229.753018,19.145781,-52.018941) | 19.314896 / 19.006066 | pass / pass |
+
+Excluded groups, both tiers (all observed no_owned_frontage):
+
+- cafe: `["drink-destination",1,"cafe","jasmine",516,179]` — no_owned_frontage.
+- cafe: `["drink-destination",1,"cafe","sweetwaters coffee & tea",573,458]` — no_owned_frontage.
+- cafe: `["drink-destination",1,"cafe","umma cafe",717,490]` — no_owned_frontage.
+- cafe: `["drink-destination",1,"cafe","bert's cafe",930,489]` — no_owned_frontage.
+- cafe: `["drink-destination",1,"cafe","hillel cafe",1498,791]` — no_owned_frontage.
+- cafe: `["drink-destination",1,"cafe","the common cup",1646,619]` — no_owned_frontage.
+- cafe: `["drink-destination",1,"cafe","grand grounds",1742,-208]` — no_owned_frontage.
+- bar: `["drink-destination",1,"bar","the last word",-251,-194]` — no_clear_exterior_point.
+- bar: `["drink-destination",1,"bar","old town tavern",-111,-10]` — no_clear_exterior_point.
+- bar: `["drink-destination",1,"bar","alley bar",-76,-4]` — no_owned_frontage.
+- bar: `["drink-destination",1,"bar","gandy dancer jazz",529,-843]` — no_owned_frontage.
