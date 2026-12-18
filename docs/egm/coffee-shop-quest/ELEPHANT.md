@@ -4,7 +4,7 @@ feature: coffee-shop-quest
 design_doc_path: docs/designs/coffee-shop-quest.md
 date_opened: 2026-12-10
 current_step: 6
-last_update: 2026-12-10
+last_update: 2026-12-17
 human_review_gate: pending
 next_step: /goldfish docs/designs/coffee-shop-quest.md
 
@@ -180,3 +180,36 @@ next_step: /goldfish docs/designs/coffee-shop-quest.md
 - Both definitions retain the shared start, three stops, four minutes, 2 km pool, $15 check without fee, $5 purchases, and $50 repeatable reward. Eligibility period is checked at start/activation; an already active quest stays the same if the clock later crosses a period boundary.
 - Current source of truth is the amended design titled "Café and bar drink quests" at the unchanged slug/path. It has four complete sections, twenty enumerated implementation files, twenty-one Alternatives entries, and three future-only ideas: menus, persistent caffeine, persistent drunkenness.
 - No implementation code or tests were created. Publish the two documentation files to the existing PR 51 branch; then hand off to `/goldfish docs/designs/coffee-shop-quest.md` with `human_review_gate: pending`.
+
+
+## Goldfish round 2 amendments — 2026-12-17
+
+- User authorized fresh A, B, and C subagents sequentially, report-based suggestions, acceptance/application, reviewer completion, and an assessment of another round. All three initial reviews used one unchanged frozen design; no reviewer received another initial report before returning its own.
+- A comprehended the feature. B returned fourteen findings. C returned NOT-READY with seven questions, then proposed twelve grouped amendments after receiving the completed reports. Reports, suggestions/dispositions, reviewed baseline, and exact applied before/after passages are saved alongside `GOLDFISH.md`.
+- Accepted clarifications cover lasting plain hot-session data with current implementation rebinding; support identity and supported cylinder trajectories; pure collision-provider queries; structural versus temporary obstruction; remote versus nearby streaming validity; a precise sampled unlock transition; native-popover dismissal; semantic click-only touch purchasing; failure-only pending persistence; directly testable production clock calculations; and numeric exhaustion refusal.
+- Gameplay remains the agreed daytime café/nighttime bar quests with persistent money and open-through-window selection. Five new modules/twenty implementation paths remain the proposed scope; no feature code was written.
+- Actual physical grouping/counts, entrances, bounded spawn, qualified clock behavior/tolerance, and browser/Lamp persistence evidence remain missing. Product choices still required: preview wallet sharing across plays/reloads/instances, and whether minimum release support requires browser alone or both browser and Lamp preview. Documented choices/evidence and any scope correction must precede readiness.
+- A/B/C round 2 and their dispositions are complete; the amended design has not had a fresh independent review. Another round is needed after those inputs are supplied. No additional agents were launched, to avoid repeating reviews against known missing inputs.
+- `human_review_gate: pending` remains unchanged. Reviewer completion does not authorize implementation or imply human sign-off. Consult the final round-2 entry in `GOLDFISH.md` for current status; earlier handoff statements above are historical.
+
+
+## Goldfish round 3 amendments — 2026-12-17
+
+- At the user's request, fresh A/B/C sessions reviewed the amended design sequentially on one frozen snapshot. A understood the feature; B returned fourteen findings; C returned NOT-READY with eight questions. All full reports are preserved, followed by C's report-based suggestions, dispositions, and exact applied text.
+- During review the user resolved host policy: ordinary browser required, Lamp preview optional, and a persistent project wallet shared across supported preview plays/reloads/instances. These decisions were applied after all initial reports returned.
+- Accepted corrections specify truthful local-deletion/concurrent-page limits, pre-write expected-record checks, candidate versus winning support, missing continuous provider contracts, revision domains, retained locked-activation substates, every frozen gameplay constant, strict entrance continuity, bounded visual arithmetic differences, raw dataset completeness, terminal shapes/precedence, and a named audit artifact with executable consumers.
+- `docs/audits/coffee-shop-quest.md` now holds the evidence contract and explicitly outstanding catalog/spawn/host/provider results, outside the EGM discussion/review firewall. A desktop Chromium/WebGL 2 full/streaming baseline is the minimum browser qualification target; no browser or preview host is claimed qualified yet.
+- All three round-3 reviewers and their dispositions are complete. The twenty implementation paths remain provisional; actual audit feasibility and any excluded owner changes remain unresolved. No feature code or automatic round 4 was started. Next useful work is the actual audit, followed by a fresh review of the resulting design.
+- Readiness stays not-yet and the human gate stays pending. The round-3 final entry in GOLDFISH.md is authoritative over historical handoff statements above.
+
+
+## Design gaps resolved after round 3 — 2026-12-17
+
+- User explicitly requested resolution of the remaining design gaps. This resumes the same approved feature and scope discussion; no new interview, reset, or approval loop is needed. No feature code was written.
+- Chose the concrete dual-clock/high-water-bias elapsed algorithm and 2,000 ms backward-discrepancy policy. Source and health behavior are no longer deferred to measurements.
+- Replaced unsupported continuous walking/support certification with source-backed local exterior-ground, endpoint-body and reach-shape checks. Current controller/terrain/polygon APIs supply the required inputs; no global provider revision vector or topology platform is required.
+- Parsed actual geography/classification data and recorded 761 total rows, 78 global relevant sources, 38 in-radius cafe groups and 23 bar groups, exact memberships, empty overrides, and source-pair hash. Fixed the manifest as executable design input.
+- Specified the deterministic bounded State Street sidewalk search, explicit initial/final placement retention, and readiness-before-placement ordering. Runtime spawn coordinates and rendered inspections are acceptance outputs rather than missing design choices.
+- Scoped one Node test-module loader explicitly, bringing the implementation list to twenty-one paths. All other game/module/test/README ownership remains enumerated.
+- The old requirement to finish gameplay/host audits before final design review was a phase error and is superseded. docs/audits/coffee-shop-quest.md now separates checked source inputs from pending implementation acceptance checks. Actual failures still block release; no runtime pass is claimed.
+- Detailed closure against round-3 findings is in design-gap-resolutions.md, with the prior document and exact text changes preserved. Design gaps are resolved for final independent review; the historical round-3 NOT-READY report is not overwritten. No round 4 was launched automatically and the human gate remains pending.
