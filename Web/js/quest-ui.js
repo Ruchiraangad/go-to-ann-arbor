@@ -19,7 +19,8 @@ export function createQuestUI(deps) {
   const {manager,scene,map,ordinaryOpener,mapOpener}=deps;
   const panel=document.getElementById('quest-panel'),summary=document.getElementById('quest-summary'),purchase=document.getElementById('quest-purchase');
   const abort=new AbortController(),signal=abort.signal;
-  let opened=false,disposed=false,mapToken=null,inert=[],lastRefresh=-Infinity,lastAnnouncement='',revision=0,lastOverlay='';
+  let opened=false,disposed=false,mapToken=null,inert=[],lastRefresh=-Infinity,lastAnnouncement='',revision=0,lastOverlay='',timerRun=null;
+  const announcedThresholds=new Set();
   const geometry=new THREE.CylinderGeometry(.18,.18,3,8),materials={cafe:new THREE.MeshBasicMaterial({color:0xffc567,transparent:true,opacity:.32,depthWrite:false,depthTest:true}),bar:new THREE.MeshBasicMaterial({color:0x75baff,transparent:true,opacity:.32,depthWrite:false,depthTest:true})};
   const markers=Array.from({length:3},()=>{const mesh=new THREE.Mesh(geometry,materials.cafe);mesh.visible=false;scene.add(mesh);return mesh;});
   const text=(id,value)=>{const el=document.getElementById(id);if(el && el.textContent!==value)el.textContent=value;};
@@ -104,7 +105,8 @@ export function createQuestUI(deps) {
     const status=s.preparing?s.message || 'Preparing 318 S State St…':playing?`${s.rules.label} · ${time(remaining)} remaining · ${purchased.length}/3`:s.reason?reasons[s.reason] || s.reason:'';
     text('quest-status',status);text('quest-panel-status',status);
     text('quest-limit',playing?`Time limit ${time(s.durationSeconds)} · Any visit order`:'');
-    if(playing && [60,30,10].includes(remaining))announce(`${remaining} seconds remaining.`);
+    if(timerRun!==s.runId){timerRun=s.runId;announcedThresholds.clear();}
+    if(playing){const crossed=[60,30,10].filter(t=>remaining<=t&&!announcedThresholds.has(t));for(const t of crossed)announcedThresholds.add(t);if(crossed.length)announce(`${remaining} seconds remaining.`);}
     const rows=document.getElementById('quest-objectives');
     const targetKey=playing?JSON.stringify(s.targets.map(t=>[t.id,purchased.includes(t.id)])):'';
     if(rows && rows.dataset.revision!==targetKey){rows.dataset.revision=targetKey;rows.replaceChildren();if(playing)s.targets.forEach((t,i)=>{const li=document.createElement('li');li.textContent=`${'ABC'[i]} · ${t.name} · ${t.area}${purchased.includes(t.id)?' · Purchased':''}`;li.classList.toggle('completed',purchased.includes(t.id));rows.append(li);});}

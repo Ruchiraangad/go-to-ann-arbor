@@ -121,3 +121,17 @@ test('dated eligibility accepts injected cached business intervals and strict en
   assert.equal(h.fullWindowOpen('cafe',33,{...projection,segments:[{startHour:12,endHour:interval.end}]}),false);
   assert.equal(h.fullWindowOpen('cafe',33,{...projection,intervals:new Map([['cafe:33',null]])}),false);
 });
+test('frontage conflicts are detected before choosing a representative, regardless of order',()=>{
+  const group=d.groupSources([{sourceId:0,category:'cafe',name:'Tea',x:0,z:0},{sourceId:1,category:'cafe',name:'Tea',x:1,z:0}]).groups[0];
+  const bay={sign:0,own:true,category:'cafe',biz:99,x:2,z:0,width:4,ux:1,uz:0,nx:0,nz:-1,baseY:.23,polygon,doorLeft:true,record:{}};
+  const local={exteriorGroundAt:()=>({ready:true,height:0}),personSpaceClear:()=>true,reachClear:()=>true};
+  for(const list of [[bay,{...bay,x:7,biz:98}],[{...bay,x:7,biz:98},bay],[bay,{...bay,sign:1,category:'bar'}],[bay,{...bay,doorLeft:false}]])assert.equal(d.resolveEntrance(group,list,local).status,'catalog_fault');
+  const separate={...bay,sign:1,biz:98,x:7};assert.equal(d.resolveEntrance(group,[separate,bay],local).biz,99);assert.equal(d.resolveEntrance(group,[bay,separate],local).biz,99);
+});
+test('two physical groups cannot own the same frontage; the other category stays independent',()=>{
+  const inventory={status:'ready',sources:[{sourceId:0,category:'cafe',name:'A',x:0,z:0},{sourceId:1,category:'cafe',name:'B',x:1,z:0},{sourceId:2,category:'bar',name:'Bar',x:100,z:0}]};
+  const bay={sign:0,own:true,category:'cafe',biz:99,x:2,z:0,width:4,ux:1,uz:0,nx:0,nz:-1,baseY:.23,polygon,doorLeft:true,record:{}};
+  const local={exteriorGroundAt:()=>({ready:true,height:0}),personSpaceClear:()=>true,reachClear:()=>true};
+  const catalog=d.buildCatalog(inventory,[bay,{...bay,sign:1,biz:98}],local);
+  assert.equal(catalog.cafe.status,'catalog_fault');assert.equal(catalog.cafe.entries.length,0);assert.ok(catalog.cafe.inspection.every(e=>e.reason==='ownership_conflict'&&e.id&&e.members.length===1));assert.equal(catalog.bar.status,'ready');
+});

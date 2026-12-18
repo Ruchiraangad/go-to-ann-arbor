@@ -278,3 +278,27 @@ Controlled fixture doors actually purchased:
 | Bar | Ashley's Ann Arbor | 617.100000, 39.741219, 170.800000 | ready True, geometry {'ok': True} |
 
 All six local checks passed in the real scene. Other doors still require visual/local inspection. No background/suspension, cold page recovery, physical controller/touch, actual Lamp hot edit, GPU arithmetic bound, high-D or barrier-route walking pass is claimed by this batch. The final screenshot was inspected from /tmp/coffee-after-scenarios.png; temporary raw results are /tmp/coffee-acceptance-results.json. These paths may disappear on environment reset; the observations above are the durable record.
+
+## Controller, touch, clock and reload batch — 2026-12-18
+
+Setup remained the 640×480 Chromium/SwiftShader phone-tier browser, now serving the boot-Now and interval-cache changes. Two standard virtual controllers were supplied through navigator.getGamepads and processed by the actual Lamp/frame/GamepadControls wiring. The touch purchase was an actual Playwright semantic tap in a touch-capable browser context at a controlled endpoint; it was not physical touch hardware.
+
+| Check | Expected | Observed | Result |
+|---|---|---|---|
+| Boot time | Now selected on cold boot | preset now, 100000 cents, owner world, no storage fault | pass |
+| Two-controller primary View before Start | Toolbar access, no split | focus quest-open; split false; viewIsSplit false | pass with virtual controllers |
+| Controller A/Back | Panel owns input and Back closes it first | A: panel visible, owner quest, focus Close; Back: panel hidden, owner world | pass with virtual controllers |
+| Secondary View during play | Split refused | split false, viewIsSplit false, run playing | pass with virtual controllers |
+| Primary View while already in toolbar | Normal toggle behavior | View left the already-focused toolbar (focus body); this is not a fresh world-to-toolbar access test | inconclusive for fresh active access |
+| One semantic touch purchase | Exactly one $5 purchase | 100000→99500, one purchased target, still playing | pass at controlled endpoint |
+| Dual-clock forward jump | Consume elapsed time | Injected Date.now +10000 ms advanced production elapsed by 9999.9 ms | pass |
+| Rollback after jump | Fail clock_changed, no penalty | terminal clock_changed, penalty 0, spent drink retained | pass |
+| Fresh Start after clock fault | New origins, same wallet | explicit Coffee Start succeeded, playing, 99500 cents | pass |
+| Reload with active saved deadline | Left failure and $5, ordinary boot Now | failed left, penalty 500, balance 99000; preset now, no storage fault | pass for combined leave/reload result |
+| Reload with preparing/no deadline | Free failure, no target adoption | failed left, targets/purchased empty, deadline null, penalty 0, balance 99000 | pass for combined leave/reload result |
+
+The harness tried to suppress pagehide, but the resulting fresh manager had no retained run phase and the available observations do not establish whether failure was written by pagehide or startup recovery. Therefore these last two results do **not** prove termination-without-pagehide startup wiring. A separate new-page/crash isolation check remains outstanding.
+
+An isolated transform-feedback GPU arithmetic fixture evaluated the exact named-business predicate `step(fract(biz*0.6180339),share-0.001)` using production CPU shares: 38,152 samples across business numbers 2–252 and all 19 schedules, at the four fixed preset hours and ±250 ms of world time around each opening/closing transition. Zero mismatches occurred on Chromium WebGL 2 / ANGLE SwiftShader. This fixture used highp vertex arithmetic; the actual storefront fragment-stage bound is still outstanding until a fragment-stage check is run. No all-door rendered-transition claim is made.
+
+Host GPU investigation found an RTX 3060 Laptop GPU (driver 617.14, 6144 MiB) outside the sandbox. Headless Chromium probes with angle-gl/default still selected SwiftShader; angle-vulkan selected Mesa llvmpipe. No accelerated-rendering performance claim follows from merely finding the GPU.

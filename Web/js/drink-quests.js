@@ -73,16 +73,33 @@ export function doorway(bay) {
 const bayOrder = (a, b) => a.x - b.x || a.z - b.z || a.width - b.width || a.ux - b.ux || a.uz - b.uz;
 export function resolveEntrance(group, frontages, local, labels = {}, rules = RULES) {
   const defects = [];
+  const identity={id:group.id,members:group.members.map(m=>m.sourceId)};
+  const fault=(reason)=>({...identity,status:'catalog_fault',reason});
+  // A source has one authoritative opening identity across its owned bays. Grouped
+  // duplicate signs may differ from each other, but malformed ownership may not hide
+  // behind an earlier valid representative or input-array order.
+  const ownership=new Map();
+  for(const member of group.members) {
+    const matches=frontages.filter(b=>b.sign===member.sourceId&&b.own);
+    if(matches.some(b=>b.category!==group.category||!Number.isSafeInteger(b.biz)) || new Set(matches.map(b=>b.biz)).size>1)
+      return fault('opening_identity_conflict');
+    for(const bay of matches) {
+      const key=JSON.stringify([bay.x,bay.z,bay.width,bay.ux,bay.uz,bay.baseY]);
+      const previous=ownership.get(key);
+      if(previous && (previous.sign!==bay.sign || previous.doorLeft!==bay.doorLeft))return fault('ownership_conflict');
+      ownership.set(key,bay);
+    }
+  }
   for (const member of [...group.members].sort(sourceOrder)) {
     const bays = frontages.filter((b) => b.sign === member.sourceId && b.own).sort(bayOrder);
     for (const bay of bays) {
-      if (bay.category !== group.category || !Number.isSafeInteger(bay.biz)) return { status: 'catalog_fault', reason: 'opening_identity_conflict' };
+      if (bay.category !== group.category || !Number.isSafeInteger(bay.biz)) return fault('opening_identity_conflict');
       if (bay.width < 2.4 || !bay.polygon || !Number.isFinite(bay.baseY)) { defects.push('invalid_owned_frontage'); continue; }
       const door = doorway(bay);
       for (const offset of rules.entranceOffsets) {
         const x = door.x + bay.nx * offset, z = door.z + bay.nz * offset;
         const ground = local.exteriorGroundAt(x, z, door.y);
-        if (!ground.ready) return { status: 'catalog_loading' };
+        if (!ground.ready) return {...identity,status:'catalog_loading'};
         const standing = { x, y: ground.height, z };
         if (!Number.isFinite(standing.y) || Math.abs(standing.y - door.y) > rules.verticalTolerance || polygonContains(bay.polygon, x, z)) continue;
         if (!local.personSpaceClear(standing, { structural: true, rules })) continue;
@@ -101,8 +118,16 @@ export function resolveEntrance(group, frontages, local, labels = {}, rules = RU
 export function buildCatalog(inventory, frontages, local, labels, rules = RULES) {
   if (inventory.status !== 'ready' || !frontages) return { status: inventory.status === 'catalog_fault' ? 'catalog_fault' : 'catalog_loading', entries: [], inspection: [] };
   const { groups, collisions } = groupSources(inventory.sources), catalogs = {};
+  const eligibleGroups=groups.filter(g=>inRadius(g,rules)),sourceGroups=new Map(),owned=new Map(),conflicts=new Set();
+  for(const group of eligibleGroups)for(const member of group.members)sourceGroups.set(member.sourceId,group);
+  for(const bay of frontages) {
+    const group=bay.own&&sourceGroups.get(bay.sign);if(!group)continue;
+    const key=JSON.stringify([bay.x,bay.z,bay.width,bay.ux,bay.uz,bay.baseY]),previous=owned.get(key);
+    if(previous && previous.sign!==bay.sign){conflicts.add(group.id);conflicts.add(sourceGroups.get(previous.sign).id);}
+    owned.set(key,bay);
+  }
   for (const category of ['cafe', 'bar']) {
-    const inspection = groups.filter((g) => g.category === category && inRadius(g, rules)).map((g) => resolveEntrance(g, frontages, local, labels, rules));
+    const inspection = eligibleGroups.filter((g) => g.category === category).map((g) => conflicts.has(g.id) ? {status:'catalog_fault',reason:'ownership_conflict',id:g.id,members:g.members.map(m=>m.sourceId)} : resolveEntrance(g, frontages, local, labels, rules));
     const status = collisions.includes(category) || inspection.some((e) => e.status === 'catalog_fault') ? 'catalog_fault' : inspection.some((e) => e.status === 'catalog_loading') ? 'catalog_loading' : 'ready';
     catalogs[category] = { status, entries: inspection.filter((e) => e.status === 'ready').sort((a, b) => cmp(a.id, b.id)), inspection };
   }

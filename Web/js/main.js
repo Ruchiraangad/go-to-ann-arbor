@@ -4173,6 +4173,7 @@ async function initApp() {
     }
     const built=buildCatalog(questSourceInventory,shopFrontages(),questLocal(RULES.anchor,{remote:true}),questLabels);
     questCatalogs=built.cafe?built:{cafe:built,bar:built};
+    if(questSourceInventory.status==='catalog_fault')log('[quest catalog source fault]',{reason:questSourceInventory.reason,manifest:questSourceInventory.manifest,sources:questSourceInventory.sources?.map(s=>s.sourceId)});
     for(const category of ['cafe','bar']) {
       questCatalogs[category].generation=questCatalogRevision;
       for(const item of questCatalogs[category].inspection || [])log('[quest catalog]',{category,id:item.id,members:item.members?.map?.(m=>m.sourceId ?? m),status:item.status,reason:item.reason,interactionSignId:item.interactionSignId,biz:item.biz,door:item.door,standing:item.standing});
