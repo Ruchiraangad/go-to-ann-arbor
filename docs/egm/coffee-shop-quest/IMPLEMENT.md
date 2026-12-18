@@ -20,7 +20,7 @@ The user's explicit instruction and Goldfish's final solo disposition supersede 
 |---|---|---|
 | 1 Pure core, VM loader, three Node suites | done | cd20553; push blocked pending explicit approval |
 | 2 Shop/terrain/controller integration | done | this commit; push pending approval |
-| 3 Main adapters, clocks, lifecycle, input and guards | planned | pending |
+| 3 Main adapters, clocks, lifecycle, input and guards | done | this commit; push pending approval |
 | 4 UI/map/controller/touch/page/styles | planned | pending |
 | 5 Three READMEs | planned | pending |
 
@@ -41,7 +41,7 @@ Build producers before consumers in the user's exact phase order. Commit and pus
 | Web/js/shop-types.js | schedule wrapper/frontage/generation | done |
 | Web/js/terrain.js | grid/streamed-ground readiness | done |
 | Web/js/controllers.js | policy/placement/read-only local queries | done |
-| Web/js/main.js | compose adapters and guard all action paths | planned |
+| Web/js/main.js | compose adapters and guard all action paths | done |
 | Web/js/quest-ui.js | presentation/modal/markers | planned |
 | Web/js/city-map.js | dynamic cells/modal/teleport guards | planned |
 | Web/js/gamepad-controls.js | quest focus and ownership | planned |
@@ -100,3 +100,15 @@ All pure functions import only other allow-listed pure modules. Return values cr
 
 - Phase 1 committed `cd20553` (pure core and tests).
 - Phase 1 push was rejected by automatic approval review: source payload to external origin requires explicit destination/payload approval despite user's general phase-push instruction. Asked asynchronously for approval to push implementation source/tests/ledger to git@github.com:Ruchiraangad/go-to-ann-arbor.git, impl/coffee-shop-quest, after each phase. Approval remains pending; do not bypass the rejection. Local independent implementation continues.
+
+## Phase 3 wiring and verification
+
+- main's first import remains lamp-game; obtains its existing 24-bit `random`. `questSessionV1` is a lasting plain keep with stable zero-dependency factory. It owns profileState, run, clock and positionSaveError; rebuilt closures/adapters are outside it. New-page recovery runs only on first initialization. Disposal invalidates bindings and removes quest lifecycle listeners/UI; hot reattachment preserves original rules/expiry/targets/placement flags/deadline.
+- World/elapsed/storage adapter shapes are those recorded under phase 1. Host reads explicitly use Date.now/performance.now/timeOrigin and the exact raw `lamp.save.questProfile` key; writes go through save('questProfile'). This deliberate runtime exception is in the approved design. Preview per-play persistence is explicitly unsupported; no automatic preview detection or different wallet key added.
+- Time application split: requestTimePreset guards manual [data-time] and reset; refreshSelectedTime handles boot/weather/60-second Now; restoreTimePreset handles snapshot/hot restoration. All former selectTime sites mapped, no selectTime calls remain. Every Now frame sends shared subminute worldHour to setShopHour; whole-minute Intl cache retained within binding.
+- Main environment supplies canonical source inventory, category-specific frontage catalogs and inspection logs, broad label helpers, structural versus temporary collider snapshots, read-only traffic heights/shapes, ground/house readiness, ordered .5 m bounded sidewalk scan, dedicated initial placement, locked rendered frame and final-placement/certification checks. Remote resolution uses persistent colliders/height grid; local queries include current attached ground and current temporary bodies. Highway/far-arterial fleets do not expose on-foot collision tests, so only near traffic's cars/buses (including pursuit units) are included. Existing house hook is driven through its cadence and pending async mailbox work is awaited.
+- Main action guards precede selectMode, travelBy, goToStart, resetGame, getInOrOut, startInHelicopter, teleportTo, toFishingSpot, landmark click, manual time, flyover, split activation/join/show, and quality reload side effects. Quests get first world-owned interaction priority, with no transport fallback while restricted. Modal/preparation ownership suspends input. Primary View remains toolbar in single view with two controllers; secondary View may enable split only when policy allows; either View can exit existing split.
+- Player position saves check false/throw independently, retain/report error and retry latest position on existing triggers/focus return; no financial compensation/replay. Pagehide checks manager failure precedence and saves position; focus/visibility check expiry without leaving; storage events validate expected record. Snapshot adds only quest binding identity, never wallet authority.
+- Phase 3 syntax check: pass. Focused three-file tests: pass. `sh Assets/Tools/check-js.sh`: inspected, checked/no FAILED. `git diff --check`: pass.
+- Phase 4 will supply imported quest-ui.js and map/gamepad/touch APIs. The intermediate phase-3 commit is not a runnable complete UI feature. No running-game results claimed; no Chromium/Chrome executable or browser automation tool found in this environment so far.
+- Push approval remains pending; local commits continue. Phase 2 commit: 53aabde.
