@@ -3,7 +3,7 @@ import { game, hot, save, load, log, asset, input, random, onInput, label, glyph
 import { createProfileStore } from './quest-profile.js';
 import { createQuestManager } from './quest-system.js';
 import { DEFINITIONS, RULES, sourceInventory, buildCatalog, spawnCandidates, purchaseEligible, reachShapeBlocked } from './drink-quests.js';
-import { worldHour, projectWorld, createElapsedState, sampleElapsed } from './shop-hours.js';
+import { worldHour, projectWorld, createElapsedState, sampleElapsed, openInterval } from './shop-hours.js';
 import { createQuestUI } from './quest-ui.js';
 import { GEO } from './city-geodata.js';
 import { BIKE_OFF_DV, bikeOnCar } from './car-bikes.js';
@@ -4098,6 +4098,7 @@ async function initApp() {
   }, questSession.profileState ??= {});
   questSession.run ??= {};
   const questHostSample = () => ({ epochMs: Date.now(), performanceMs: performance.now(), timeOrigin: performance.timeOrigin });
+  let questOpeningCache = { key: null, intervals: new Map() };
   const questClock = {
     probe() {
       const host = questHostSample();
@@ -4112,7 +4113,19 @@ async function initApp() {
       const elapsed=sampleElapsed(questSession.clock,host),preset=lightingSystem.activePresetId || 'now';
       return { ...elapsed,preset,hour:worldHour(preset,host.epochMs,townTime,questWorldCache) };
     },
-    project: (sample,durationMs) => projectWorld(sample.preset,sample.epochMs,durationMs,townTime)
+    project(sample,durationMs) {
+      const projection=projectWorld(sample.preset,sample.epochMs,durationMs,townTime);
+      const key=`${sample.preset}/${townTime('now',sample.epochMs).date}/${questCatalogRevision}`;
+      if(questOpeningCache.key!==key) {
+        const intervals=new Map();
+        for(const category of ['cafe','bar'])for(const entry of questCatalogs?.[category]?.entries || []) {
+          const id=`${entry.category}:${entry.biz}`;
+          if(!intervals.has(id))intervals.set(id,openInterval(entry.category,entry.biz));
+        }
+        questOpeningCache={key,intervals};
+      }
+      return {...projection,intervals:questOpeningCache.intervals};
+    }
   };
   let questCatalogs=null, questCatalogKey='', questCatalogRevision=0;
   const questSourceInventory=sourceInventory(GEO.signs,questRawTypes);

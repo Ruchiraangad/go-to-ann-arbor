@@ -28,7 +28,8 @@ export function openInterval(category, biz) {
 export function fullWindowOpen(category, biz, projection) {
   if (!projection?.reliable) return false;
   if (projection.kind === 'fixed') return isOpen(category, biz, projection.hour);
-  const interval = openInterval(category, biz);
+  const key = `${category}:${biz}`;
+  const interval = projection.intervals?.has(key) ? projection.intervals.get(key) : openInterval(category, biz);
   if (!interval || projection.kind !== 'dated' || !projection.segments?.length) return false;
   return projection.segments.every(({ startHour, endHour }) => {
     if (!Number.isFinite(startHour + endHour) || endHour < startHour) return false;

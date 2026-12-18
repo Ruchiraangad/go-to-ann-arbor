@@ -16,7 +16,7 @@ test('pinned complete raw manifest, hash and approved 38/23 groups',async()=>{
   assert.equal(inv.sources.filter(g=>g.category==='cafe'&&d.inRadius(g)).length,39);assert.equal(inv.sources.filter(g=>g.category==='bar'&&d.inRadius(g)).length,23);
   assert.deepEqual(plain(groups.find(g=>g.name==='TeaHaus').members.map(m=>m.sourceId)),[274,275]);
   assert.equal(groups.filter(g=>g.name==='Curious Coffee').length,2);assert.equal(groups.filter(g=>g.name==='Sweetwaters').length,2);
-  const expected=audit.split('\n').filter(l=>/^\| (bar|cafe) \|/.test(l)).map(l=>l.split('|')[4].trim().split(',').map(Number));
+  const expected=audit.split('### Expected in-radius groups')[1].split('## Geometry feasibility')[0].split('\n').filter(l=>/^\| (bar|cafe) \|/.test(l)).map(l=>l.split('|')[4].trim().split(',').map(Number));
   assert.deepEqual(plain(groups.map(g=>g.members.map(m=>m.sourceId))).sort((a,b)=>a[0]-b[0]),expected.sort((a,b)=>a[0]-b[0]));
   const addresses=JSON.parse(await readFile(new URL('../Web/data/addresses.json',import.meta.url),'utf8'));
   assert.ok(JSON.stringify(addresses).includes('598,106,318'));
@@ -114,4 +114,10 @@ test('longer trio rejected before shorter draw with exact six-sample consumption
 });
 test('reach boundary and vertical clipping use shape calculations',()=>{
   const shape={polygon,minY:.8,maxY:1.2};assert.equal(d.reachShapeBlocked({x:-1,y:0,z:0},{x:5,y:2,z:0},shape),true);assert.equal(d.reachShapeBlocked({x:-1,y:3,z:0},{x:5,y:4,z:0},shape),false);assert.equal(d.reachShapeBlocked({x:-1,y:1,z:0},{x:5,y:1,z:0},shape),true);assert.equal(d.reachShapeBlocked({x:1.5,y:1,z:1.02},{x:2.5,y:1,z:1.02},shape),true);
+});
+test('dated eligibility accepts injected cached business intervals and strict endpoints',()=>{
+  const interval=h.openInterval('cafe',33),intervals=new Map([['cafe:33',interval]]);
+  const projection={kind:'dated',reliable:true,intervals,segments:[{startHour:12,endHour:13}]};assert.equal(h.fullWindowOpen('cafe',33,projection),true);
+  assert.equal(h.fullWindowOpen('cafe',33,{...projection,segments:[{startHour:12,endHour:interval.end}]}),false);
+  assert.equal(h.fullWindowOpen('cafe',33,{...projection,intervals:new Map([['cafe:33',null]])}),false);
 });

@@ -246,3 +246,35 @@ Production-query inventory on this tier (not an all-door visual audit):
 | bar / rick's american cafe | 191 | ready | 191 / 237 | 1148.000, 39.478, 573.800 | 1147.400, 38.689, 573.800 |
 | bar / the brown jug | 192 | ready | 192 / 83 | 1166.701, 39.644, 525.544 | 1166.668, 39.550, 524.945 |
 | bar / champs lounge | 193 | ready | 193 / 180 | 1224.325, 40.450, 524.888 | 1224.315, 40.327, 524.288 |
+
+## Transaction/input browser batch — 2026-12-18
+
+Setup: same desktop Chromium 161.0.8219.4 / WebGL 2 / SwiftShader / WSL2, 640×480, phone streaming tier. Browser context allowed touch but this batch used mouse/keyboard; no touch/controller pass is inferred. Served source was 7fbffde with the same temporary inspection-reference hook. Wallet context was fresh. Purchases used the dedicated controller placement operation to establish **controlled endpoint fixtures**, then real keyboard F. Ground/house readiness, local body/floor/reach checks, current opening and final storage/deadline admission ran through production code. This validates interaction and money wiring; it is not a traversal or walking-time test.
+
+| Check | Expected | Observed | Result |
+|---|---|---|---|
+| Coffee UI Start | Grounded bounded spawn; full D after prep | Same (616.5,39.473697916666666,106) spawn; D=240; unlock elapsed 19747.3 ms | pass |
+| Actual controller guards | Refuse before claims/restores/strip/location/mode changes | setMode(car), ordinary teleport, enterOrExit, getOnBus, boardTrain, resumeTrain and manual midnight request all false; 0 strip/restore/take calls; mode person, position/preset/profile unchanged | pass |
+| One modal owner over map | Quest panel owns input/modal | owner quest; map open; map aria-modal absent; quest aria-modal true | pass |
+| Ordered Escape | Panel then map, focus restored | First Escape left map open, panel hidden, focus quest-map-open, owner map; second closed map, owner world | pass |
+| Coffee purchases | 500 cents per purchase; third atomically +5000 reward | 100000 → 99500 → 99000 → 103500; succeeded, exactly 3 purchased | pass with endpoint fixtures |
+| Duplicate objectives | No repeated charge/reward | Each repeated objective request refused; balance unchanged; raw storage exactly JSON.stringify(acknowledged record) | pass |
+| Night cards | Bar enabled, Coffee disabled, business-hour reason | Bar enabled; Coffee disabled: business hour 00:15, choose Midday | pass |
+| Bar purchases | Same shared wallet/economy | 103500 → 103000 → 102500 → 107000; succeeded | pass with endpoint fixtures |
+| Abandon after unlock | One $5 penalty; panel remains owner | 107000 → 106500, failed abandoned, penaltyCents 500, owner quest; F did not change profile while panel stayed open | pass |
+| Failed terminal save | Cleanup despite failed write, exact pending replacement | Injected Storage.setItem throw only for quest key, with no mutation: saved balance stayed 106500; pending failed replacement 106000; travel policy allowed, modal owner quest, storage_write fault | pass |
+| Retry saving UI | Persist failure once and clear block | Real Retry saving button produced failed abandoned record at 106000, penaltyCents 500; no refill/replayed reward | pass |
+| Terminal presentation | Guidance removed, wallet/result remains in clean view | Inspected final screenshot: $1060.00 wallet, Run abandoned, $5 notice; no active search cells/markers | pass for observed view |
+
+Controlled fixture doors actually purchased:
+
+| Quest | Venue | Exterior standing x,y,z | Local readiness/geometry |
+|---|---|---|---|
+| Coffee | Sweetwaters | 548.508687, 38.767220, 40.441962 | ready True, geometry {'ok': True} |
+| Coffee | RoosRoast Coffee | 53.500103, 29.495626, 1.552927 | ready True, geometry {'ok': True} |
+| Coffee | Starbucks | 614.875893, 39.212966, 16.154909 | ready True, geometry {'ok': True} |
+| Bar | LIVE | -224.190021, 20.972817, -176.421493 | ready True, geometry {'ok': True} |
+| Bar | The Grotto - Watering Hole | -107.666147, 25.938932, 16.948013 | ready True, geometry {'ok': True} |
+| Bar | Ashley's Ann Arbor | 617.100000, 39.741219, 170.800000 | ready True, geometry {'ok': True} |
+
+All six local checks passed in the real scene. Other doors still require visual/local inspection. No background/suspension, cold page recovery, physical controller/touch, actual Lamp hot edit, GPU arithmetic bound, high-D or barrier-route walking pass is claimed by this batch. The final screenshot was inspected from /tmp/coffee-after-scenarios.png; temporary raw results are /tmp/coffee-acceptance-results.json. These paths may disappear on environment reset; the observations above are the durable record.
