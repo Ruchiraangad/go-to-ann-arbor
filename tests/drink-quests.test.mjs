@@ -96,3 +96,22 @@ test('bounded spawn scan is deterministic and uses each segment width',()=>{
   assert.ok(a.every(p=>Math.hypot(p.x-598,p.z-106)<=40&&p.x<625&&625-p.x>=5.98&&625-p.x<=9.62));
   assert.deepEqual(plain(a),plain(d.spawnCandidates(roads)));assert.equal(d.spawnCandidates([]).length,0);
 });
+test('purchase predicate checks actual body states, exterior floor, both ranges, reach and opening',()=>{
+  const footprint={outer:[{x:-4,z:0},{x:4,z:0},{x:4,z:4},{x:-4,z:4}],holes:[]};
+  const entry={category:'cafe',biz:33,door:{x:0,y:.23,z:0},standing:{x:0,y:.22,z:-.6},nx:0,nz:-1,polygon:footprint};
+  const player={mode:'person',x:0,y:.22,z:-.7,grounded:true,floorHeight:.22},local={ready:true,exteriorGroundAt:()=>({ready:true,height:.22}),personSpaceClear:()=>true,reachClear:()=>true};assert.ok(d.purchaseEligible(entry,player,local,12.5).ok);
+  for(const [key,value] of [['mode','car'],['grounded',false],['jumping',true],['jumpPrep',.1],['swimming',true],['riding','car'],['bus',true],['sitting',{}],['swing',{}],['fall',{}],['ragdoll',true],['chute',{}],['floorHeight',1],['y',1],['z',2],['x',2.51]])assert.equal(d.purchaseEligible(entry,{...player,[key]:value},local,12.5).ok,false,key);
+  assert.equal(d.purchaseEligible(entry,player,{...local,ready:false},12.5).reason,'local_loading');assert.equal(d.purchaseEligible(entry,player,{...local,reachClear:()=>false},12.5).reason,'Entrance temporarily blocked');assert.equal(d.purchaseEligible(entry,player,{...local,personSpaceClear:()=>false},12.5).ok,false);assert.equal(d.purchaseEligible(entry,player,local,23).reason,'Venue closed');assert.equal(d.purchaseEligible({...entry,standing:{x:0,y:.22,z:-1.4}},{...player,z:-3},local,12.5).ok,false);
+});
+test('entrance continuity uses both 3D points and representative identity',()=>{
+  const e={status:'ready',interactionSignId:1,biz:33,category:'cafe',door:{x:0,y:0,z:0},standing:{x:0,y:0,z:1}};assert.ok(d.entranceContinuous(e,{...e,door:{x:.009,y:0,z:0}}));assert.equal(d.entranceContinuous(e,{...e,door:{x:.008,y:.008,z:0}}),false);assert.equal(d.entranceContinuous(e,{...e,biz:34}),false);assert.equal(d.entranceContinuous(e,{...e,status:'catalog_loading'}),false);
+});
+test('clock reset/nonfinite and exact rollback tolerance preserve high-water',()=>{
+  const state=()=>h.createElapsedState({epochMs:10000,performanceMs:100,timeOrigin:1});assert.equal(h.sampleElapsed(state(),{epochMs:10001,performanceMs:101,timeOrigin:2}).healthy,false);assert.equal(h.sampleElapsed(state(),{epochMs:NaN,performanceMs:101,timeOrigin:1}).healthy,false);assert.equal(h.sampleElapsed(state(),{epochMs:8001,performanceMs:101,timeOrigin:1}).healthy,true);assert.equal(h.sampleElapsed(state(),{epochMs:8000,performanceMs:101,timeOrigin:1}).healthy,false);const s=state();assert.equal(h.sampleElapsed(s,{epochMs:20000,performanceMs:101,timeOrigin:1}).elapsedMs,10000);assert.equal(h.sampleElapsed(s,{epochMs:19000,performanceMs:102,timeOrigin:1}).elapsedMs,10001);
+});
+test('longer trio rejected before shorter draw with exact six-sample consumption',()=>{
+  const entries=[0,1,2,3].map(i=>({id:String(i),category:'cafe',biz:33,standing:{x:i===3?8000:i,z:0}})),samples=[.999999,0,.5,0,0,0];let n=0;const start=h.openInterval('cafe',33).end-500/3600;const result=d.drawTargets(entries,{x:0,z:0},()=>samples[n++],ms=>({kind:'dated',reliable:true,segments:[{startHour:start,endHour:start+ms/3600000}]}));assert.ok(result.ok);assert.equal(result.rounds,2);assert.equal(n,6);assert.deepEqual(plain(result.targets.map(t=>t.id)),['0','1','2']);
+});
+test('reach boundary and vertical clipping use shape calculations',()=>{
+  const shape={polygon,minY:.8,maxY:1.2};assert.equal(d.reachShapeBlocked({x:-1,y:0,z:0},{x:5,y:2,z:0},shape),true);assert.equal(d.reachShapeBlocked({x:-1,y:3,z:0},{x:5,y:4,z:0},shape),false);assert.equal(d.reachShapeBlocked({x:-1,y:1,z:0},{x:5,y:1,z:0},shape),true);assert.equal(d.reachShapeBlocked({x:1.5,y:1,z:1.02},{x:2.5,y:1,z:1.02},shape),true);
+});

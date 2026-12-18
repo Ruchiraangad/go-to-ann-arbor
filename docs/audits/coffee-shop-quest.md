@@ -138,3 +138,27 @@ For each check record setup, expected/observed result, source/fixture revision, 
 The game never reads this Markdown. Catalog/manifest data and geometry rules are implemented in drink-quests.js and the scoped controller/terrain integration; tests assert source fixtures independently. main.js supplies host adapters and preserves session state. shop-hours.js owns the actual pure elapsed/world-time calculations. quest-profile.js owns validation and transactions. tests/quest-module-loader.mjs imports real production modules for the three test suites.
 
 Final fresh design review and the pending human review gate remain separate from implementation acceptance. No new Goldfish verdict, runtime-test pass, or human approval is claimed by this revision.
+
+## Observed implementation attempts — 2026-12-17
+
+Environment: Playwright 1.66.1 / Chromium 161.0.8219.4, headless desktop, Linux 6.18.58.1-microsoft-standard-WSL2 x86_64, WebGL 2 through ANGLE Vulkan 1.3.0 SwiftShader Device (Subzero). Production full tier at 1280×800, then 800×600; localhost server over the isolated implementation worktree, fresh wallet context. The second run blocked external font/weather/river/PFAS requests and observed the game's existing offline fallbacks. No physical controller/touch device was tested.
+
+Observed actual game build, shader compilation (1,697 batches), first rendered frame, loading-overlay dismissal and $1,000.00 wallet. The second run logged a 79,228 ms warm-up. A first screenshot attempt timed out waiting for external fonts; a subsequent Playwright quest-opener click timed out after 15 seconds. These are incomplete interaction checks. No screenshot, safe spawn, successful Start, purchase, travel guard or walking completion was observed. Original temporary logs/harness were lost at the environment reset; these recorded observations are retained from the inspected tool outputs.
+
+Production catalog-query output covered all 38 cafe and 23 bar source groups: 31 cafe/19 bar entries resolved by structural queries, with 7 cafe/4 bar explicit exclusions below. These are observed runtime query results, not visual verification of all rendered doors or shader transitions. Authoritative door/standing coordinates must be recollected; none are inferred here.
+
+| Category | Source IDs | Venue | Observed exclusion reason |
+|---|---|---|---|
+| cafe | 384 | Jasmine | no_owned_frontage |
+| cafe | 424 | Sweetwaters Coffee & Tea | no_owned_frontage |
+| cafe | 484 | UMMA Cafe | no_owned_frontage |
+| cafe | 96 | Bert's Cafe | no_owned_frontage |
+| cafe | 230 | Hillel Cafe | no_owned_frontage |
+| cafe | 525 | The Common Cup | no_owned_frontage |
+| cafe | 443 | Grand Grounds | no_owned_frontage |
+| bar | 341 | The Last Word | no_clear_exterior_point |
+| bar | 143 | Old Town Tavern | no_clear_exterior_point |
+| bar | 183 | Alley Bar | no_owned_frontage |
+| bar | 19 | Gandy Dancer Jazz | no_owned_frontage |
+
+Required full/streaming visual entrance/spawn, local interaction, money/input enforcement, suspension/storage faults, actual hot edits, shader arithmetic and highest-D/barrier walking checks remain outstanding. The implementation is not release-qualified.

@@ -100,7 +100,7 @@ import { buildBleachers } from './bleachers.js';
 import { buildRoundabouts } from './roundabouts.js';
 import { buildFreewayBarriers } from './freeway-barriers.js';
 import { buildBoatDocks } from './boat-docks.js';
-import { buildTruckRigs } from './trailers.js';
+import { buildTruckRigs, TRAILERS } from './trailers.js';
 import { buildSpecialVehicles, liftCar, lowerCar } from './special-vehicles.js';
 import { buildSkatePark } from './skate-park.js';
 import { buildParkingStructures } from './parking-structures.js';
@@ -4123,15 +4123,15 @@ async function initApp() {
     // Highway/far-arterial fleets have no physical on-foot collision entry point: only
     // near traffic's cars/buses (including pursuit units in cars) participate here.
     for(const v of [...trafficSystem.cars,...trafficSystem.buses]) {
-      if(!v.edge || v.claimed || v.held || Math.hypot(v.x-x,v.z-z)>radius+(v.halfL ?? 2.18)+3)continue;
+      if(!v.edge || v.held || Math.hypot(v.x-x,v.z-z)>radius+(v.tail || 0)+(v.halfL ?? 2.18)+3)continue;
       if((v.ay != null && !Number.isFinite(v.ay)) || (v.air && v.ay == null))return {ready:false,reason:'local_loading',shapes:[]};
       const street=v.edge?.street;
       const base=v.ay ?? (street && OVERPASS_STREETS.has(street) ? streetDeckTop(v.x,v.z,street) : null) ?? groundHeight(v.x,v.z);
       if(!Number.isFinite(base))return {ready:false,reason:'local_loading',shapes:[]};
       shapes.push({record:v,x:v.x,z:v.z,yaw:v.yaw+(v.yawOffset || 0),hx:v.halfWidth ?? 1,hz:v.halfL ?? 2.18,minY:base-.3,maxY:base+(v.bus?4:3)});
-      if(v.tr?.body?.position) {
-        const b=v.tr.body;
-        shapes.push({record:v.tr,x:b.position.x,z:b.position.z,yaw:b.heading,hx:b.boxW,hz:b.boxL,minY:b.position.y-.3,maxY:b.position.y+4});
+      if(v.tr && TRAILERS[v.trailer]) {
+        const t=v.tr,spec=TRAILERS[v.trailer];
+        shapes.push({record:t,x:t.hx+Math.sin(t.yaw)*spec.mid,z:t.hz+Math.cos(t.yaw)*spec.mid,yaw:t.yaw,hx:spec.halfW,hz:spec.halfL,minY:base-.3,maxY:base+spec.top});
       }
     }
     return {ready:true,shapes};
@@ -4248,7 +4248,7 @@ async function initApp() {
       let hour;try{hour=questClock.probe().hour;}catch{return {ok:false,reason:'clock_unavailable'};}
       return purchaseEligible(target,player,local,hour,rules);
     },
-    cleanup(){setInputOwner(mapSystem.isFullMapOpen?'map':'world');controllerManager.resetInput();touchControls.setQuestSuppressed?.(false);savePlayerState();},
+    cleanup(){for(const key of questHeldKeys)questSuppressedKeys.add(key);gamepadControls.reset();touchControls.reset();setInputOwner(mapSystem.isFullMapOpen?'map':'world');controllerManager.resetInput();touchControls.setQuestSuppressed?.(false);savePlayerState();},
     savePosition:savePlayerState
   };
   function questPurchaseTarget() {
@@ -4267,6 +4267,7 @@ async function initApp() {
   },questSession.run);
   if(!questReattachment)questManager.recover();
   questSession.booted=true;
+  controllerManager.resetInput();touchControls.reset();gamepadControls.reset();
   window.addEventListener('keydown',e=>{
     questManager.tick();
     if(questSuppressedKeys.has(e.code)){e.preventDefault();e.stopImmediatePropagation();return;}

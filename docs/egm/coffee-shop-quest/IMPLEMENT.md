@@ -18,11 +18,11 @@ The user's explicit instruction and Goldfish's final solo disposition supersede 
 
 | Phase | Status | Commit / push |
 |---|---|---|
-| 1 Pure core, VM loader, three Node suites | done | cd20553; push blocked pending explicit approval |
-| 2 Shop/terrain/controller integration | done | this commit; push pending approval |
-| 3 Main adapters, clocks, lifecycle, input and guards | done | this commit; push pending approval |
-| 4 UI/map/controller/touch/page/styles | done | this commit; push pending approval |
-| 5 Three READMEs | done | this commit; push pending approval |
+| 1 Pure core, VM loader, three Node suites | done | cd20553; pushed |
+| 2 Shop/terrain/controller integration | done | 53aabde; pushed |
+| 3 Main adapters, clocks, lifecycle, input and guards | done | cc7f2e6; pushed |
+| 4 UI/map/controller/touch/page/styles | done | 5d8fd09; pushed |
+| 5 Three READMEs | done | a0819e7; pushed |
 
 Build producers before consumers in the user's exact phase order. Commit and push after each phase; update this ledger in each commit. Only the design's 21 implementation files and process ledgers may change. No merge to main.
 
@@ -131,7 +131,7 @@ All pure functions import only other allow-listed pure modules. Return values cr
 - Source inspection: traffic.js `claim(v)` sets `v.claimed=true` while accounting for intersection occupancy; takeCar uses `v.held` for player possession. collideWithPlayer iterates active edge vehicles without excluding intersection claims.
 - Design says main supplies active, unclaimed moving vehicles. Current scoped implementation follows the literal `v.claimed` exclusion, but this can omit junction traffic from quest clearance. Release is blocked pending resolution.
 - Proposed clarification: include active junction-claimed vehicles; exclude player-held bodies (`v.held`) that the controller's own-body snapshots already represent. User was asked asynchronously; no amendment or behavior change has been made while pending.
-- status: open
+- resolved: explicit user approval in conversation; clarification recorded in docs/designs/coffee-shop-quest.md on 2026-12-18. Active intersection-claimed vehicles participate; player-held vehicles are excluded.
 
 ## Phase 5 documentation and checks
 
@@ -140,10 +140,26 @@ All pure functions import only other allow-listed pure modules. Return values cr
 - No JavaScript changed in this phase; phase-4 changed modules already passed stdin syntax checks. `sh Assets/Tools/check-js.sh`: inspected, checked/no FAILED. `git diff --check`: pass.
 - Phase 4 commit: 5d8fd09. Browser currently reached compiled full-tier city and emitted the 61-group catalog inspection output under Chromium 161.0.8219.4 / SwiftShader; still awaiting first rendered frame. No rendered acceptance pass recorded. Push and Q1 approvals still pending.
 
-## Next work after phase commits
+## Current handoff state — 2026-12-18
 
-1. Finish actual browser checks (current /tmp/coffee-browser.cjs process; server at 127.0.0.1:8765). Inspect /tmp/coffee-browser.log. Collect actual observations only into docs/audits/coffee-shop-quest.md, not inferred passes. Verify bounded spawn and all representative doors on both full and streaming tiers; unresolved release matrix remains the design's checklist.
-2. Resolve Q1 with user's answer before changing the traffic-field behavior/design contract. Record any additional out-of-scope needs as amendments, not code edits.
-3. With explicit payload/destination push approval, push phase commits in order to origin/impl/coffee-shop-quest. Do not retry rejection without new evidence/approval. Do not merge.
-4. Continue acceptance/fixes inside 21-file scope, updating this ledger in every commit. Do not mark implementation complete while release-critical acceptance remains unobserved/failed.
-5. When complete, hand off to a separate user-invoked /mean-review; do not run it here.
+The user explicitly approved all implementation source/tests/ledger phase pushes to git@github.com:Ruchiraangad/go-to-ann-arbor.git, impl/coffee-shop-quest. All five phase commits were pushed sequentially (table above). The earlier automatic egress rejection is resolved by that approval. No merge. Q1 is resolved by the same user's explicit approval; main now includes intersection-claimed traffic, excludes v.held bodies, and snapshots traffic trailers from actual readTrailerBody geometry (hitch + yaw × spec.mid, spec.halfW/halfL/top).
+
+An automatic approval-review usage-limit failure prevented the follow-up commit on Dec 17. The next environment reset removed /tmp/worktree and browser logs/harness. The branch's five commits survived locally and on origin. On Dec 18, the dead worktree registration was pruned and the existing branch restored at the same path, without touching the main working tree's README/PEANUTS files. Uncommitted follow-up fixes were reconstructed from this conversation and verified again. Do not rely on /tmp files surviving a reset; persist findings in each commit.
+
+Restored follow-up fixes: clock reset failure refuses Start without writing; cold recovery with unreadable clock fails free as clock_changed; initial subscriber exceptions cannot interrupt lifecycle; terminal cleanup clears/suppresses held keyboard/controller/touch actions even if input owner stays world; VM loader caches pending module promises by absolute URL. Exports/signatures remain as documented above. Expanded production-function tests cover these paths, save crossing preparation expiry, frozen hot rules, raw storage reread reaching closure/deadline, actual purchase body/floor/range/reach predicates, representative 3D continuity, exact 2,000 ms clock tolerance, rejection draw consumption and shape boundaries.
+
+Verification after restoring these fixes:
+
+- `node --experimental-vm-modules --test tests/quest-profile.test.mjs tests/quest-system.test.mjs tests/drink-quests.test.mjs`: pass (3 files; 41 subtests: 8 profile, 16 lifecycle, 17 drink/geometry/clock).
+- Stdin module syntax checks on main, quest-system, VM loader, system tests and drink tests: pass.
+- `sh Assets/Tools/check-js.sh`: inspected, checked/no FAILED.
+- `git diff --check`: pass.
+
+Observed browser results from Dec 17 are recorded in the audit now. Actual full-tier initial render/loading-overlay dismissal and $1,000.00 wallet were observed on Chromium 161.0.8219.4 / Playwright 1.66.1, WebGL 2 via ANGLE SwiftShader on Linux WSL2. Production catalog output covered all 61 groups: 31 cafe ready/7 excluded, 19 bar ready/4 excluded. This is query evidence, not visual proof of every door. Software warm-up took ~79 s; screenshot/font and subsequent 15-second UI-click timeouts prevented gameplay acceptance. No verified safe spawn, successful Start, purchase, guard, or walking-trio result exists. Original /tmp logs and full coordinate inventory were lost at reset; do not invent coordinates. Browser binaries/Playwright package remain in /home/angad/.cache and .npm. Recreate a smaller streaming-tier browser harness with longer action timeouts and durable observations.
+
+## Next work
+
+1. Continue actual browser acceptance and scoped fixes; tests do not establish rendered correctness. Use a temporary localhost server/harness; consider a small viewport and `?tier=phone` for software rendering, then retest full/light tiers. Record setup/expected/observed/pass/fail in audit and this ledger.
+2. Verify bounded safe spawn (record actual coordinates/heading), all 38/23 group doors and exclusions on both tiers, activation/unlock, purchase/money transactions, transport/time guards, modal/controller/touch ownership, streaming readiness, actual hot edits, GPU precision, and required highest-D/barrier walking trios. Full design checklist remains the release gate.
+3. Keep all code within the 21 enumerated paths. Any additional mismatch needing another owner is an open amendment, not an implementation edit.
+4. Commit and push scoped fixes with this ledger updated in every commit. Do not mark complete until required acceptance passes. Hand off to user-invoked /mean-review when complete; do not run that skill here.

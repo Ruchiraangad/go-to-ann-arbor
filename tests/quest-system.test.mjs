@@ -4,15 +4,15 @@ import { createQuestModuleLoader } from './quest-module-loader.mjs';
 const load=createQuestModuleLoader(),p=await load('quest-profile.js'),q=await load('quest-system.js');
 const flush=()=>new Promise((r)=>setImmediate(r));
 function fixture() {
-  let raw=null,now=0,reject=false,lag=0,hour=12.5,healthy=true,gate=null,cleanups=0,catStatus='ready',catGeneration=1,geometry={ok:true};
+  let onRead=()=>{},raw=null,now=0,reject=false,lag=0,hour=12.5,healthy=true,gate=null,cleanups=0,catStatus='ready',catGeneration=1,geometry={ok:true};
   const targets=[0,1,2,3].map((i)=>({status:'ready',id:JSON.stringify(['drink-destination',1,'cafe','cafe '+i,i,0]),category:'cafe',biz:33,
     interactionSignId:i,door:{x:i,y:0,z:0},standing:{x:i,y:0,z:1},nx:0,nz:1}));
-  const profile=p.createProfileStore({readRaw:()=>raw,writeRecord:r=>{now+=lag;if(reject)return false;raw=JSON.stringify(r);return true;}});profile.initialize();
+  const profile=p.createProfileStore({readRaw:()=>{onRead();return raw;},writeRecord:r=>{now+=lag;if(reject)return false;raw=JSON.stringify(r);return true;}});profile.initialize();
   const clock={sample:()=>({healthy,elapsedMs:now,epochMs:100000+now,hour,preset:'midday'}),probe:()=>({hour,epochMs:100000+now,preset:'midday'}),reset(){},project:()=>({kind:'fixed',reliable:true,hour})};
   const env={activity:()=>null,catalog:()=>({status:catStatus,entries:targets,generation:catGeneration}),catalogGeneration:()=>catGeneration,
     async prepareLocation(){if(gate)await gate;return {ok:true,position:{x:0,y:0,z:0}};},renderLocked:async()=>{},validatePlacement:()=>true,certify:async()=>({ok:true}),validatePurchase:()=>geometry,cleanup(){cleanups++;}};
   const session={},manager=q.createQuestManager({profile,clock,random:()=>0,environment:env},session);
-  return {profile,clock,env,session,manager,targets, get raw(){return raw;},set raw(v){raw=v;},set now(v){now=v;},get now(){return now;},set reject(v){reject=v;},set lag(v){lag=v;},set hour(v){hour=v;},set healthy(v){healthy=v;},set gate(v){gate=v;},set catStatus(v){catStatus=v;},set geometry(v){geometry=v;},get cleanups(){return cleanups;},load};
+  return {profile,clock,env,session,manager,targets, set onRead(fn){onRead=fn;},get raw(){return raw;},set raw(v){raw=v;},set now(v){now=v;},get now(){return now;},set reject(v){reject=v;},set lag(v){lag=v;},set hour(v){hour=v;},set healthy(v){healthy=v;},set gate(v){gate=v;},set catStatus(v){catStatus=v;},set geometry(v){geometry=v;},get cleanups(){return cleanups;},load};
 }
 test('start locks immediately; unlock waits for readiness and grants full duration',async()=>{
   const f=fixture();let resolve;f.gate=new Promise(r=>resolve=r);assert.ok(f.manager.start('coffee-run').ok);
@@ -73,4 +73,24 @@ test('failed activation ends preparation; retry never resumes or adopts rejected
   const f=fixture();let resolve;f.gate=new Promise(r=>resolve=r);f.manager.start('coffee-run');f.reject=true;resolve();await flush();
   assert.equal(f.session.phase,'terminal');assert.equal(f.profile.record.attempt.phase,'preparing');assert.equal(f.session.pendingFailure.attempt.targets.length,0);
   f.reject=false;assert.ok(f.manager.retrySaving().ok);assert.equal(f.profile.record.attempt.phase,'failed');assert.ok(f.manager.start('coffee-run').ok);await flush();assert.equal(f.session.phase,'playing');
+});
+test('Start clock reset read failure refuses before persistence',()=>{
+  const f=fixture(),before=f.raw;f.clock.reset=()=>{throw Error('clock read');};assert.equal(f.manager.start('coffee-run').reason,'clock_unavailable');assert.equal(f.raw,before);
+});
+test('cold recovery clock read failure cleans up free with clock_changed',async()=>{
+  const f=fixture();f.manager.start('coffee-run');await flush();f.clock.probe=()=>{throw Error('clock read');};
+  const next=q.createQuestManager({profile:f.profile,clock:f.clock,environment:f.env,random:()=>0},{});assert.doesNotThrow(()=>next.recover());assert.equal(f.profile.record.attempt.reason,'clock_changed');assert.equal(f.profile.record.balanceCents,100000);
+});
+test('save crossing preparation expiry cannot grant control',async()=>{
+  const f=fixture();let resolve;f.gate=new Promise(r=>resolve=r);f.manager.start('coffee-run');f.now=59999;f.lag=1;resolve();await flush();assert.equal(f.session.phase,'terminal');assert.equal(f.session.unlocked,false);
+});
+test('subscriber and cleanup exceptions cannot retain restrictions',async()=>{
+  const f=fixture();f.manager.subscribe(()=>{throw Error('presentation');});f.manager.start('coffee-run');await flush();f.env.cleanup=()=>{throw Error('cleanup');};f.manager.abandon();assert.equal(f.session.reason,'abandoned');assert.equal(f.manager.may('transport'),true);assert.equal(f.profile.record.balanceCents,99500);
+});
+test('hot rules stay frozen despite replacement definitions',async()=>{
+  const f=fixture();f.manager.start('coffee-run');await flush();const deadline=f.session.deadline,targets=JSON.stringify(f.session.targets);f.manager.invalidate();
+  const next=q.createQuestManager({profile:f.profile,clock:f.clock,environment:f.env,random:()=>.99,definitions:[{...f.session.rules,priceCents:12345,purchaseRadius:100}]},f.session);next.reattach();assert.equal(f.session.rules.priceCents,500);assert.equal(f.session.rules.purchaseRadius,2.5);assert.equal(f.session.deadline,deadline);assert.equal(JSON.stringify(f.session.targets),targets);
+});
+test('raw reread reaching closing time or deadline refuses payment',async()=>{
+  for(const closure of [true,false]){const f=fixture();f.manager.start('coffee-run');await flush();const before=f.raw;f.onRead=()=>{if(closure)f.hour=22;else f.now=f.session.deadline;};assert.equal(f.manager.purchase(f.session.targets[0].id).ok,false);assert.equal(f.profile.record.balanceCents,100000);if(closure)assert.equal(f.raw,before);else assert.equal(f.profile.record.attempt.reason,'timeout');}
 });

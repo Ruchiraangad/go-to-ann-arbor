@@ -8,11 +8,12 @@ export function createQuestModuleLoader() {
   async function moduleAt(url) {
     if (!allowed.has(url.href)) throw new Error(`Module outside pure allow-list: ${url.href}`);
     if (!cache.has(url.href)) {
-      const source = await readFile(fileURLToPath(url), 'utf8');
-      const mod = new SourceTextModule(source, { context, identifier: url.href });
-      cache.set(url.href, mod);
+      cache.set(url.href, (async () => {
+        const source = await readFile(fileURLToPath(url), 'utf8');
+        return new SourceTextModule(source, { context, identifier: url.href });
+      })());
     }
-    return cache.get(url.href);
+    return await cache.get(url.href);
   }
   return async function load(name) {
     const mod = await moduleAt(new URL(name, root));

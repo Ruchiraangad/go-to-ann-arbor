@@ -75,7 +75,7 @@ export function createQuestManager({ profile, clock, random, environment, defini
     if (!live()) return { ok: false, reason: 'stale_binding' };
     const available = availability(questId);
     if (!available.available) { event('refused', available.reason); return { ok: false, reason: available.reason }; }
-    clock.reset?.();
+    try { clock.reset?.(); } catch { event('clock fault','clock_unavailable'); return {ok:false,reason:'clock_unavailable'}; }
     const s = sample(); if (!s.healthy) return { ok: false, reason: 'clock_unavailable' };
     const rules = freeze(clone(definitions.find((d) => d.id === questId)));
     const replacement = startRecord(profile.record, questId, s.preset);
@@ -183,10 +183,10 @@ export function createQuestManager({ profile, clock, random, environment, defini
   function recover() {
     const a = profile.record?.attempt;
     if (!a || !['preparing','active'].includes(a.phase)) return { ok: true };
-    const now = clock.probe();
+    let now;try { now=clock.probe(); } catch { now={epochMs:NaN}; }
     Object.assign(session, { runId: a.runId, questId: a.questId, phase: 'preparing_location', rules: freeze(clone(definitions.find((d) => d.id === a.questId))),
       unlocked: a.deadlineEpochMs !== null, pendingFailure: null });
-    const reason = a.deadlineEpochMs !== null && now.epochMs >= a.deadlineEpochMs ? 'timeout' : 'left';
+    const reason = !Number.isFinite(now.epochMs) ? 'clock_changed' : a.deadlineEpochMs !== null && now.epochMs >= a.deadlineEpochMs ? 'timeout' : 'left';
     const result = finish([reason]);
     session.recoveryNotice = 'Your last run ended when the page closed.' + (profile.record?.attempt?.penaltyCents === 500 || session.pendingFailure?.attempt.penaltyCents === 500 ? ' $5 was charged for leaving.' : '');
     return result;
@@ -200,7 +200,7 @@ export function createQuestManager({ profile, clock, random, environment, defini
   return { session, state, availability, start, prepare, tick, purchase, recover, retrySaving,
     abandon: () => check(['abandoned']), pageHide: () => check(['left']),
     may: (action) => !restricted() || !session.rules.restrictions.includes(action),
-    subscribe(fn) { listeners.add(fn); fn(state()); return () => listeners.delete(fn); },
+    subscribe(fn) { listeners.add(fn); try { fn(state()); } catch (e) { event('subscriber fault',String(e)); } return () => listeners.delete(fn); },
     reattach() { if (preparing()) void prepare(); else tick(); },
     invalidate() { session.bindingGeneration++; listeners.clear(); },
     remainingSeconds() { const s = sample(); return Math.max(0, Math.ceil(((preparing() ? session.preparationExpiry : session.deadline) - s.elapsedMs) / 1000)) || 0; }
