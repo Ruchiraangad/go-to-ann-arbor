@@ -2632,9 +2632,7 @@ async function initApp() {
   const supportsPopover = typeof HTMLElement.prototype.togglePopover === 'function';
   function closePopovers() {
     if (!supportsPopover) return;
-    popovers.forEach((pop) => {
-      if (pop.matches(':popover-open')) pop.hidePopover();
-    });
+    document.querySelectorAll(':popover-open').forEach((pop) => pop.hidePopover());
   }
   popovers.forEach((pop) => {
     const invoker = document.querySelector(`[popovertarget="${pop.id}"]:not(.compact-btn)`);
@@ -3541,7 +3539,7 @@ async function initApp() {
   }
   const frame = (f) => {
     questManager?.tick();
-    if (lightingSystem.activePresetId === 'now') setShopHour(worldHour('now',Date.now(),townTime,questWorldCache));
+    if (lightingSystem.activePresetId === 'now') { try { setShopHour(worldHour('now',Date.now(),townTime,questWorldCache)); } catch { questManager?.tick(); } }
     if (questManager) {
       controllerManager.keysSuspended = !worldInputOwned();
       if (!worldInputOwned()) controllerManager.resetInput();
@@ -4247,7 +4245,8 @@ async function initApp() {
     validatePurchase:(target,rules)=>{
       const player=controllerManager.questPlayerState(),local=questLocal(player);
       // Current opening is sampled again at the transaction boundary by the manager.
-      return purchaseEligible(target,player,local,questClock.probe().hour,rules);
+      let hour;try{hour=questClock.probe().hour;}catch{return {ok:false,reason:'clock_unavailable'};}
+      return purchaseEligible(target,player,local,hour,rules);
     },
     cleanup(){setInputOwner(mapSystem.isFullMapOpen?'map':'world');controllerManager.resetInput();touchControls.setQuestSuppressed?.(false);savePlayerState();},
     savePosition:savePlayerState
@@ -4257,7 +4256,8 @@ async function initApp() {
     const run=questManager.session,player=controllerManager.questPlayerState(),purchased=questProfile.record?.attempt?.purchased || [];
     const catalog=questEnvironment.catalog(run.rules.category);
     if(catalog.status!=='ready')return null;
-    const local=questLocal(player),hour=questClock.probe().hour;
+    let hour;try{hour=questClock.probe().hour;}catch{return null;}
+    const local=questLocal(player);
     return run.targets.filter(t=>!purchased.includes(t.id) && purchaseEligible(t,player,local,hour,run.rules).ok)
       .sort((a,b)=>Math.hypot(player.x-a.standing.x,player.z-a.standing.z)-Math.hypot(player.x-b.standing.x,player.z-b.standing.z) || (a.id<b.id?-1:a.id>b.id?1:0))[0] || null;
   }
@@ -4267,11 +4267,18 @@ async function initApp() {
   },questSession.run);
   if(!questReattachment)questManager.recover();
   questSession.booted=true;
+  window.addEventListener('keydown',e=>{
+    questManager.tick();
+    if(questSuppressedKeys.has(e.code)){e.preventDefault();e.stopImmediatePropagation();return;}
+    questHeldKeys.add(e.code);
+  },{capture:true,signal:questListeners.signal});
+  window.addEventListener('keyup',e=>{questHeldKeys.delete(e.code);questSuppressedKeys.delete(e.code);},{capture:true,signal:questListeners.signal});
   questUI=createQuestUI({manager:questManager,scene,player:()=>controllerManager.entities.person.position,worldInputOwned,
     ordinaryOpener:document.getElementById('quest-open'),mapOpener:document.getElementById('quest-map-open'),
     closePopovers,setInputOwner,getInputOwner:()=>inputOwner,map:mapSystem,
     requestStart(id){const result=questManager.start(id);if(result.ok){questUI.close();mapSystem.toggleFullMap(false);setInputOwner('world');}return result;},
     purchaseTarget:questPurchaseTarget,requestPurchase:getInOrOut,
+    markerValid:(target)=>questLocal(target.standing).ready,
     positionError:()=>questSession.positionSaveError
   });
   if(questSession.run.recoveryNotice){showNotice(questSession.run.recoveryNotice,6);questSession.run.recoveryNotice=null;}
@@ -4284,12 +4291,6 @@ async function initApp() {
       button.disabled=!questManager.may(action);
     }
   });
-  window.addEventListener('keydown',e=>{
-    questManager.tick();
-    if(questSuppressedKeys.has(e.code)){e.preventDefault();e.stopImmediatePropagation();return;}
-    questHeldKeys.add(e.code);
-  },{capture:true,signal:questListeners.signal});
-  window.addEventListener('keyup',e=>{questHeldKeys.delete(e.code);questSuppressedKeys.delete(e.code);},{capture:true,signal:questListeners.signal});
   window.addEventListener('pagehide',e=>{questManager.pageHide();savePlayerState();if(!e.persisted)audioSystem.dispose();},{signal:questListeners.signal});
   const questReturn=()=>{questManager.tick();questUI.refresh();savePlayerState();};
   window.addEventListener('pageshow',questReturn,{signal:questListeners.signal});

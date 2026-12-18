@@ -21,7 +21,7 @@ The user's explicit instruction and Goldfish's final solo disposition supersede 
 | 1 Pure core, VM loader, three Node suites | done | cd20553; push blocked pending explicit approval |
 | 2 Shop/terrain/controller integration | done | this commit; push pending approval |
 | 3 Main adapters, clocks, lifecycle, input and guards | done | this commit; push pending approval |
-| 4 UI/map/controller/touch/page/styles | planned | pending |
+| 4 UI/map/controller/touch/page/styles | done | this commit; push pending approval |
 | 5 Three READMEs | planned | pending |
 
 Build producers before consumers in the user's exact phase order. Commit and push after each phase; update this ledger in each commit. Only the design's 21 implementation files and process ledgers may change. No merge to main.
@@ -42,12 +42,12 @@ Build producers before consumers in the user's exact phase order. Commit and pus
 | Web/js/terrain.js | grid/streamed-ground readiness | done |
 | Web/js/controllers.js | policy/placement/read-only local queries | done |
 | Web/js/main.js | compose adapters and guard all action paths | done |
-| Web/js/quest-ui.js | presentation/modal/markers | planned |
-| Web/js/city-map.js | dynamic cells/modal/teleport guards | planned |
-| Web/js/gamepad-controls.js | quest focus and ownership | planned |
-| Web/js/touch-controls.js | scoped action suppression | planned |
-| Web/index.html | quest markup | planned |
-| Web/css/style.css | quest HUD styles | planned |
+| Web/js/quest-ui.js | presentation/modal/markers | done |
+| Web/js/city-map.js | dynamic cells/modal/teleport guards | done |
+| Web/js/gamepad-controls.js | quest focus and ownership | done |
+| Web/js/touch-controls.js | scoped action suppression | done |
+| Web/index.html | quest markup | done |
+| Web/css/style.css | quest HUD styles | done |
 | Web/js/README.md | module ownership | planned |
 | Web/README.md | page controls/persistence | planned |
 | README.md | developer navigation | planned |
@@ -112,3 +112,23 @@ All pure functions import only other allow-listed pure modules. Return values cr
 - Phase 3 syntax check: pass. Focused three-file tests: pass. `sh Assets/Tools/check-js.sh`: inspected, checked/no FAILED. `git diff --check`: pass.
 - Phase 4 will supply imported quest-ui.js and map/gamepad/touch APIs. The intermediate phase-3 commit is not a runnable complete UI feature. No running-game results claimed; no Chromium/Chrome executable or browser automation tool found in this environment so far.
 - Push approval remains pending; local commits continue. Phase 2 commit: 53aabde.
+
+## Phase 4 API and verification
+
+- `quest-ui.js`: `createQuestUI(deps)→{open,close,refresh,update,dispose}`. deps includes manager, scene, `player()→position`, `worldInputOwned()`, ordinaryOpener/mapOpener elements, closePopovers, setInputOwner/getInputOwner, map, `requestStart(id)→result`, `purchaseTarget()→entry|null`, requestPurchase, `markerValid(target)→boolean`, `positionError()→string|null`. UI owns/removes listeners/subscription, original inert state, modal/focus restoration, three shared-geometry/material markers. Manager remains authoritative. Semantic click is the sole touch purchase listener. Updates coarse cell revisions on target/progress changes and announces transitions/60/30/10 seconds rather than every animation frame.
+- `city-map.js`: constructor gains `canTeleport()→boolean` and `ownsInput()→boolean` predicates, defaults true; exposes questOpener; `setQuestCells(cells,revision)` accepts `{id,label,name,category,cell:{id,x,z,size}}[]`; `suspendQuestModal()→{modal,inert}`; `restoreQuestModal(token)`; `drawQuestCells(ctx,MapView)` is a dynamic pass above cached geography on full map/minimap. goTo/goToSearch/teleportAt refuse before closing/route/teleport effects; deferred address intents are suppressed while restricted. Keyboard/controller paths honor suspension; hints no longer offer forbidden teleport. Release marks disposed and stops quest repaint timers.
+- `gamepad-controls.js`: callbacks add `ownsWorldInput()`, `questPanel()`, `onQuestBack()`. Quest panel gets first navigation/activation/Back; View includes independent Quests button in ordinary toolbar and map-contained controls under map ownership. Existing reset suppresses held buttons; adds held-axis release suppression. World input consults shared ownership before interaction/movement/camera callbacks. Main's two-controller View routing remains in phase 3.
+- `touch-controls.js`: `setQuestSuppressed(boolean)` hides/disables the ordinary contextual transport button and prevents pointerdown callback, independent of movement controls; main restores it at terminal cleanup. Quest UI purchase button is click-only.
+- Page/styles: independent Quests/wallet/status and immediate Abandon; map-contained opener/Abandon; two cards, explicit Retry saving, accessible single dialog, A/B/C rows, result/status, cup button/sprite. Toolbar/panel remain outside clean-view containers, above map (90) and below loading (100). Narrow layout/safe areas included.
+- Main corrections within the approved scope: every native open popover is dismissed; live marker readiness callback supplied; key tracking registered before dialog capture so dismissing Escape is suppressed until release; clock read failures cannot throw out of the contextual target query or storefront refresh. These finish the phase-4 ownership contract.
+- Focused test command: pass. Syntax checks on quest-ui/city-map/gamepad-controls/touch-controls/main: pass. `sh Assets/Tools/check-js.sh`: output inspected, checked/no FAILED. `git diff --check`: pass.
+- Temporary Playwright 1.66.1 and Chromium 161.0.8219.4 installed outside repository. Local HTTP server :8765 and /tmp/coffee-browser.cjs currently exercise real full-tier loading under WebGL 2 / ANGLE SwiftShader on Linux. Browser harness/log/screenshot remain /tmp artifacts. No successful gameplay result yet; no audit claim added.
+- Phase 3 commit: cc7f2e6. Push approval still pending.
+
+## Open design question Q1 (2026-12-17)
+
+- type: wrong-mechanism / source-field semantics
+- Source inspection: traffic.js `claim(v)` sets `v.claimed=true` while accounting for intersection occupancy; takeCar uses `v.held` for player possession. collideWithPlayer iterates active edge vehicles without excluding intersection claims.
+- Design says main supplies active, unclaimed moving vehicles. Current scoped implementation follows the literal `v.claimed` exclusion, but this can omit junction traffic from quest clearance. Release is blocked pending resolution.
+- Proposed clarification: include active junction-claimed vehicles; exclude player-held bodies (`v.held`) that the controller's own-body snapshots already represent. User was asked asynchronously; no amendment or behavior change has been made while pending.
+- status: open
