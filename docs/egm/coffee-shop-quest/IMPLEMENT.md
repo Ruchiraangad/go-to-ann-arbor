@@ -58,7 +58,7 @@ The complete signatures, parameters, return shapes, adapters and enums are recor
 
 ## Open questions and drift
 
-No unresolved design questions. Q1 (traffic claimed versus held) was explicitly approved and resolved in the design clarification. The audit records actual spawn, entrance, money/input/recovery, terrain, GPU and hot-runtime observations. Remaining gameplay acceptance is tracked in the latest dated entries; it is not a design ambiguity.
+Q1 (traffic claimed versus held) was explicitly approved and resolved in the design clarification. Scope amendment R1 (baseline Lamp/WebGL hot-rendering failure) is open below; no out-of-scope implementation has been made. The audit records actual spawn, entrance, money/input/recovery, terrain, GPU and hot-runtime observations. Remaining gameplay acceptance is tracked in the latest dated entries; it is not a design ambiguity.
 
 ## Verification
 
@@ -284,3 +284,14 @@ Actual held-key/Now/nonempty-purchase hot regressions and unrelated-fault input 
 - Actual production clock/render fixtures: held renderLocked plus +60100 ms wall source ended preparation_timeout free, targets[]/deadline null; releasing stale render callback could not activate. A fresh Start with performance.timeOrigin+1 ended clock_changed free. After acknowledged-history deletion, actual cold reload initialized documented new100000 history, Now, fault null. No adapter/persistence API change.
 - Stable visual test uncovered a distinct defect: after real main edit at the untouched safe spawn, physical person, camera, wallet, run/deadlines and advancing Now all stay exact, but the rendered person disappears and the scene darkens; WebGL reports invalid useProgram. Actual settled before/after images inspected. State retention passes; visual hot acceptance fails under this minimal Lamp-host Chromium/RTX fixture. Read-only original-design-branch baseline comparison now running; no out-of-scope renderer/runtime changes authorized or made.
 - API/enums unchanged;46-subtest command rerun passes, main/manager/system-test stdin syntax previously pass, check-js inspected checked/no FAILED; diff --check pass.
+
+## Scope amendment R1: baseline hot-rendering failure — 2026-12-18
+
+status: open (recorded only; design not amended, no implementation outside21 files)
+type: existing-runtime defect / scope boundary
+
+A read-only baseline browser run served every changed existing Web implementation path from f483273 using git show, including original main/controllers/shop/terrain/map/input/HTML/CSS. New quest modules were not imported by that baseline. Same Chromium161/RTX WebGL2/minimal Lamp-host setup and actual main edit via __lampLive. Before: visible grounded person on the same State Street sidewalk. After: person absent and scene darker, same invalid-useProgram errors (9 program-not-valid messages in captured baseline log;19 in quest stable log). Original baseline also moves ordinary person restoration to its kayak at (291.4754873894869,6.210000000000008,-1231.9094179884812); the quest branch correctly preserves its foot/camera position instead. Before/after baseline images inspected. This confirms the visual defect is already present without quest implementation; do not fix it by guessing at quest data.
+
+Proposed amendment: authorize separate diagnosis/fix of the existing Lamp retained-renderer/program lifecycle, with candidate owners Web/lamp-game.js and Web/three-fork/three.webgpu.js (and exact related renderer files identified by diagnosis), plus baseline/hot-render visual regression. These owners are explicitly outside the current design's21 files. Exact faulty owner is not yet proven; no edit to either owner or the design has been made. Ordinary browser quests use quiet hot() and initial rendering passes; this finding limits the exercised Lamp-development host fixture, not a claim that native Lamp preview or every GPU fails. Full hot visual acceptance stays open pending an authorized amendment/owner resolution.
+
+00799a4 behavioral-hot results committed/pushed. Continue independent scoped acceptance; do not merge or mark complete.
